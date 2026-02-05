@@ -1,22 +1,30 @@
-import { ref, onMounted } from "vue";
+import { ref, watch } from "vue";
 import { getCatalog } from "../services/api";
+import { useCatalogPagination } from "./useCatalogPagination";
 
 export function useCatalogData() {
   let catalogData = ref(null);
+  let paginationData = ref(null);
   let isCatalogLoading = ref(false);
 
-  onMounted(async () => {
-    isCatalogLoading.value = true;
+  const { currentPage } = useCatalogPagination();
 
+  async function loadData(page) {
+    isCatalogLoading.value = true;
     try {
-      const res = await getCatalog();
+      const res = await getCatalog({ page })
       catalogData.value = res.data;
-    } catch (error) {
-      console.error(error);
+      paginationData.value = res.meta.pagination;
+    } catch (err) {
+      console.error(err);
     } finally {
       isCatalogLoading.value = false;
     }
-  });
+  }
 
-  return { catalogData, isCatalogLoading };
+  watch(currentPage, (page) => {
+    loadData(page);
+  }, { immediate: true });
+
+  return { catalogData, paginationData, isCatalogLoading };
 }
