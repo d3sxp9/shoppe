@@ -82,7 +82,7 @@
           <span>Categories:</span>
           {{
             productData.categories.length > 0
-              ? productData.categories.join(', ')
+              ? productData.categories.map((item) => item.value).join(', ')
               : 'No categories*'
           }}
         </li>

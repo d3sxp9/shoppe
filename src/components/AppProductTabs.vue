@@ -1,10 +1,10 @@
 <template>
-  <div :class="className" class="information-tabs">
-    <div class="information-tabs__controls">
+  <div :class="className" class="tabs">
+    <div class="tabs__controls">
       <button
-        class="information-tabs__control"
+        class="tabs__control"
         :class="{
-          'information-tabs__control--active':
+          'tabs__control--active':
             activeTab === TAB_NAMES.DESCRIPTION,
         }"
         @click="activeTab = TAB_NAMES.DESCRIPTION"
@@ -12,9 +12,9 @@
         Description
       </button>
       <button
-        class="information-tabs__control"
+        class="tabs__control"
         :class="{
-          'information-tabs__control--active':
+          'tabs__control--active':
             activeTab === TAB_NAMES.INFORMATION,
         }"
         @click="activeTab = TAB_NAMES.INFORMATION"
@@ -22,18 +22,18 @@
         Aditional infromation
       </button>
       <button
-        class="information-tabs__control"
+        class="tabs__control"
         :class="{
-          'information-tabs__control--active': activeTab === TAB_NAMES.REVIEWS,
+          'tabs__control--active': activeTab === TAB_NAMES.REVIEWS,
         }"
         @click="activeTab = TAB_NAMES.REVIEWS"
       >
         Reviews({{ productData.reviews.length }})
       </button>
     </div>
-    <div class="information-tabs__contents">
+    <div class="tabs__contents">
       <div
-        class="information-tabs__content description-content"
+        class="tabs__content description-content"
         v-show="activeTab === TAB_NAMES.DESCRIPTION"
       >
         <p class="description-content__paragraph">
@@ -41,7 +41,7 @@
         </p>
       </div>
       <div
-        class="information-tabs__content information-content"
+        class="tabs__content information-content"
         v-show="activeTab === TAB_NAMES.INFORMATION"
       >
         <ul class="information-content__items">
@@ -64,7 +64,7 @@
         </ul>
       </div>
       <div
-        class="information-tabs__content reviews-content"
+        class="tabs__content reviews-content"
         v-show="activeTab === TAB_NAMES.REVIEWS"
       >
         <div class="reviews-content__reviews-block">
@@ -117,7 +117,7 @@ const activeTab = ref(TAB_NAMES.DESCRIPTION);
 </script>
 
 <style lang="scss">
-.information-tabs {
+.tabs {
   &__controls {
     border-bottom: 1px solid $clr-gray;
   }
@@ -217,7 +217,7 @@ const activeTab = ref(TAB_NAMES.DESCRIPTION);
 }
 
 @media (max-width: $bp-lg) {
-  .information-tabs {
+  .tabs {
     .reviews-content {
       display: flex;
       flex-direction: column-reverse;
@@ -234,7 +234,7 @@ const activeTab = ref(TAB_NAMES.DESCRIPTION);
 }
 
 @media (max-width: $bp-tablet) {
-  .information-tabs {
+  .tabs {
     &__controls {
       display: flex;
       justify-content: space-between;

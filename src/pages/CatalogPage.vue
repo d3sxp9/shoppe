@@ -11,18 +11,24 @@
       <div class="catalog__wrapper">
         <AppCatalogFilters />
         <section class="catalog__content">
-          <div class="catalog__items">
+          <div class="catalog__loader" v-if="!catalogData && isCatalogLoading">
+            <LoaderUi />
+          </div>
+          <div class="catalog__items" v-else-if="catalogData">
             <AppProductCard
+              class-name="catalog__item"
               v-for="catalogItem in catalogData"
               :key="catalogItem.documentId"
               :product="catalogItem"
-              @get-details="handleGetDetails(catalogItem.documentId)"
+              :disabled="isCatalogLoading"
             />
           </div>
           <AppCatalogPagination
-            v-if="!isCatalogLoading && paginationData.pageCount > 1"
-            :cur-page="paginationData.page"
+            class-name="catalog__pagination"
+            v-if="paginationData && paginationData.pageCount > 1"
+            :cur-page="currentPage"
             :page-count="paginationData.pageCount"
+            :disabled="isCatalogLoading"
             @page-change="goToPage"
           />
         </section>
@@ -32,20 +38,15 @@
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router';
-import AppProductCard from '../components/AppProductCard.vue';
-import AppCatalogFilters from '../components/AppCatalogFilters.vue';
-import AppCatalogPagination from '../components/AppCatalogPagination.vue';
-import { useCatalogData } from '../composables/useCatalogData';
-import { useCatalogPagination } from '../composables/useCatalogPagination';
+import AppProductCard from '@/components/AppProductCard.vue';
+import AppCatalogFilters from '@/components/AppCatalogFilters.vue';
+import AppCatalogPagination from '@/components/AppCatalogPagination.vue';
+import { useCatalogData } from '@/composables/useCatalogData';
+import { useCatalogPagination } from '@/composables/useCatalogPagination';
+import LoaderUi from '@/ui/LoaderUi.vue';
 
 const { catalogData, paginationData, isCatalogLoading } = useCatalogData();
-const { goToPage } = useCatalogPagination();
-const router = useRouter();
-
-function handleGetDetails(documentId) {
-  router.push(`/products/${documentId}`);
-}
+const { currentPage, goToPage } = useCatalogPagination();
 </script>
 
 <style lang="scss">
@@ -91,6 +92,12 @@ function handleGetDetails(documentId) {
     column-gap: 24px;
     row-gap: 70px;
     margin-bottom: 59px;
+  }
+
+  &__loader {
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
   }
 }
 

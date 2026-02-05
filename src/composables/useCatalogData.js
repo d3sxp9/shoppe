@@ -1,5 +1,5 @@
 import { ref, watch } from "vue";
-import { getCatalog } from "../services/api";
+import { getCatalog } from "@/services/api";
 import { useCatalogPagination } from "./useCatalogPagination";
 
 export function useCatalogData() {

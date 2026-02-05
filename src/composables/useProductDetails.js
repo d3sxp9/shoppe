@@ -1,5 +1,5 @@
 import { ref, onMounted, computed } from 'vue';
-import { getCatalog, getProductInfo } from '../services/api';
+import { getCatalog, getProductInfo } from '@/services/api';
 
 export function useProductDetails({ documentId }) {
   const productData = ref(null);

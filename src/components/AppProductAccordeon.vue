@@ -1,13 +1,13 @@
 <template>
-  <div :class="className" class="tabs-mobile">
+  <div :class="className" class="accordeon">
     <div 
-      class="tabs-mobile__block"
+      class="accordeon__block"
       :class="{
-        'tabs-mobile__block--open': activeTab === TAB_NAMES.DESCRIPTION
+        'accordeon__block--open': activeTab === TAB_NAMES.DESCRIPTION
       }"
     >
       <button
-        class="tabs-mobile__control"
+        class="accordeon__control"
         @click="handleSwithTab(TAB_NAMES.DESCRIPTION)"  
       >
         <span> Description </span>
@@ -15,20 +15,20 @@
           <use xlink:href="@/assets/icons/primary-icons.svg#chevron-down" />
         </svg>
       </button>
-      <div class="tabs-mobile__content description-content">
+      <div class="accordeon__content description-content">
         <p class="description-content__paragraph">
           {{ productData.description }}
         </p>
       </div>
     </div>
     <div
-      class="tabs-mobile__block"
+      class="accordeon__block"
       :class="{
-        'tabs-mobile__block--open': activeTab === TAB_NAMES.INFORMATION
+        'accordeon__block--open': activeTab === TAB_NAMES.INFORMATION
       }"
     >
       <button
-        class="tabs-mobile__control"
+        class="accordeon__control"
         @click="handleSwithTab(TAB_NAMES.INFORMATION)"  
       >
         <span> Aditional information </span>
@@ -36,7 +36,7 @@
           <use xlink:href="@/assets/icons/primary-icons.svg#chevron-down" />
         </svg>
       </button>
-      <div class="tabs-mobile__content information-content">
+      <div class="accordeon__content information-content">
         <ul class="information-content__items">
           <li class="information-content__item">
             <span>Weight:</span>
@@ -58,13 +58,13 @@
       </div>
     </div>
     <div
-      class="tabs-mobile__block"
+      class="accordeon__block"
       :class="{
-        'tabs-mobile__block--open': activeTab === TAB_NAMES.REVIEWS
+        'accordeon__block--open': activeTab === TAB_NAMES.REVIEWS
       }"  
     >
       <button
-        class="tabs-mobile__control"
+        class="accordeon__control"
         @click="handleSwithTab(TAB_NAMES.REVIEWS)"  
       >
         <span> Reviews({{ productData.reviews.length }}) </span>
@@ -72,7 +72,7 @@
           <use xlink:href="@/assets/icons/primary-icons.svg#chevron-down" />
         </svg>
       </button>
-      <div class="tabs-mobile__content reviews-content">
+      <div class="accordeon__content reviews-content">
         <AppReviewForm class-name="reviews-content__add-review" />
         <h4 class="reviews-content__reviews-title">
           {{ productData.reviews.length }} Reviews for
@@ -129,19 +129,19 @@ function handleSwithTab(tabName) {
 </script>
 
 <style lang="scss">
-.tabs-mobile {
+.accordeon {
   padding-top: 16px;
   padding-bottom: 15px;
 
   &__block {
     &--open {
-      .tabs-mobile__control {
+      .accordeon__control {
         svg {
           rotate: 180deg;
         }
       }
 
-      .tabs-mobile__content {
+      .accordeon__content {
         display: block;
       }
     }
@@ -193,7 +193,9 @@ function handleSwithTab(tabName) {
 
     &__reviews-title {
       @include heading-3;
-      margin-bottom: 10px;
+      & {
+        margin-bottom: 10px;
+      }
     }
 
     &__reviews-list {
@@ -204,7 +206,9 @@ function handleSwithTab(tabName) {
 
         &__author {
           @include heading-3;
-          margin-bottom: 5px;
+          & {
+            margin-bottom: 5px;
+          }
         }
 
         &__rating {

@@ -18,7 +18,13 @@
         <span class="slide__price">
           &dollar; {{ slide.product.price.toFixed(2).split('.').join(',') }}
         </span>
-        <button class="slide__action">View Product</button>
+        <ButtonUi
+          size="lg"
+          white
+          @click="router.push(`/products/${slide.product.documentId}`)"
+        >
+          View Product
+        </ButtonUi>
       </SwiperSlide>
       <div class="slider__control"></div>
     </Swiper>
@@ -26,10 +32,12 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Manipulation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import ButtonUi from '@/ui/ButtonUi.vue';
 
 const { slidesData, isSlidesLoading } = defineProps({
   slidesData: Array,
@@ -45,6 +53,8 @@ const paginationConfig = {
     return `<button class="${className}"></button>`;
   },
 };
+
+const router = useRouter();
 </script>
 
 <style lang="scss">

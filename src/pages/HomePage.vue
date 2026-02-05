@@ -9,33 +9,29 @@
         <h2 class="latest__title">Shop The Latest</h2>
         <RouterLink to="/products" class="latest__link">View All</RouterLink>
       </div>
-      <div class="latest__items" v-if="!isProductsLoading && productsData !== null">
+      <div class="latest__items" v-if="!isProductsLoading && productsData">
         <AppProductCard
           v-for="product in productsData"
           :key="product.documentId"
           :product="product"
-          @get-details="handleGetDetails(product.documentId)"
         />
+      </div>
+      <div class="latest__loader" v-else>
+        <LoaderUi />
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router';
-import AppSlider from '../components/AppSlider.vue';
-import AppProductCard from '../components/AppProductCard.vue';
-import { useSlidesData } from '../composables/useSlidesData';
-import { useLatestData } from '../composables/useLatestData';
+import AppSlider from '@/components/AppSlider.vue';
+import AppProductCard from '@/components/AppProductCard.vue';
+import { useSlidesData } from '@/composables/useSlidesData';
+import { useLatestData } from '@/composables/useLatestData';
+import LoaderUi from '@/ui/LoaderUi.vue';
 
 const { slidesData, isSlidesLoading } = useSlidesData();
 const { productsData, isProductsLoading } = useLatestData();
-
-const router = useRouter();
-
-function handleGetDetails(documentId) {
-  router.push(`/products/${documentId}`);
-}
 </script>
 
 <style lang="scss">
@@ -65,6 +61,14 @@ function handleGetDetails(documentId) {
     grid-template-columns: repeat(3, 1fr);
     column-gap: 54px;
     row-gap: 86px;
+  }
+
+  &__loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 100px;
   }
 }
 

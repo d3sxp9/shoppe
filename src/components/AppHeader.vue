@@ -16,7 +16,10 @@
       <div class="header__divider"></div>
       <ul class="header__actions-list">
         <li class="header__actions-item">
-          <button class="header__actions-link">
+          <button
+            class="header__actions-link"
+            @click="emit('openCart')"  
+          >
             <svg width="21" height="21">
               <use xlink:href="@/assets/icons/primary-icons.svg#cart" />
             </svg>
@@ -61,6 +64,8 @@ import { useNotificationStore } from '@/state/useNotificationStore';
 const cartStore = useCartStore();
 const { windowWidth } = useWindowSize();
 const notificationStore = useNotificationStore();
+
+const emit = defineEmits(['openCart']);
 </script>
 
 <style lang="scss">

@@ -16,12 +16,12 @@
           :window-width="windowWidth"
         />
       </div>
-      <AppProductInfoTabs
+      <AppProductTabs
         v-if="windowWidth > 576"
         class-name="product__additional-info"
         :product-data="productData"
       />
-      <AppProductInfoTabsMobile
+      <AppProductAccordeon
         v-else
         class-name="product__additional-info"
         :product-data="productData"
@@ -34,7 +34,6 @@
             v-for="product in similarItems"
             :key="product.documentId"
             :product="product"
-            @get-details="handleGetDetails(product.documentId)"
           />
         </div>
       </div>
@@ -49,17 +48,16 @@
 </template>
 
 <script setup>
-import { useRoute, useRouter, RouterLink } from 'vue-router';
+import { useRoute, RouterLink } from 'vue-router';
 import { useProductDetails } from '@/composables/useProductDetails';
 import { useWindowSize } from '@/composables/useWindowSize';
 import AppImagesGallery from '@/components/AppImagesGallery.vue';
 import AppProductInfo from '@/components/AppProductInfo.vue';
-import AppProductInfoTabs from '@/components/AppProductInfoTabs.vue';
-import AppProductInfoTabsMobile from '@/components/AppProductInfoTabsMobile.vue';
+import AppProductTabs from '@/components/AppProductTabs.vue';
+import AppProductAccordeon from '@/components/AppProductAccordeon.vue';
 import AppProductCard from '@/components/AppProductCard.vue';
 
 const route = useRoute();
-const router = useRouter();
 const documentId = route.params.id;
 
 const {
@@ -73,12 +71,6 @@ const {
 });
 
 const { windowWidth } = useWindowSize();
-
-// function handleAddReview(formData) {}
-
-function handleGetDetails(documentId) {
-  router.push(`/products/${documentId}`);
-}
 </script>
 
 <style lang="scss">
