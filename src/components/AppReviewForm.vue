@@ -28,7 +28,8 @@
     </div>
     <ButtonUi
       class-name="review-form__button"
-      size="md"
+      :size="windowWidth <= 576 ? 'sm' : 'md'"
+      :full-width="windowWidth <= 576"
       filled
       @click="emit('submitForm', toRaw(formData))"
     >
@@ -41,10 +42,13 @@
 import { ref, toRaw } from 'vue';
 import RatingUi from '@/ui/RatingUi.vue';
 import ButtonUi from '@/ui/ButtonUi.vue';
+import { useWindowSize } from '@/composables/useWindowSize';
 
 const { className } = defineProps({ className: String });
 
 const emit = defineEmits(['submitForm']);
+
+const { windowWidth } = useWindowSize();
 
 const formData = ref({
   review: '',
@@ -118,6 +122,7 @@ const formData = ref({
       border: 1px solid $clr-black;
       margin-right: 8px;
       position: relative;
+      flex-shrink: 0;
 
       &::after {
         content: '';
@@ -140,6 +145,7 @@ const formData = ref({
     label {
       @include body-sm;
       color: $clr-dark-gray;
+      cursor: pointer;
     }
   }
 
@@ -153,5 +159,50 @@ const formData = ref({
       display: block;
     }
   }
+}
+
+@media (max-width: $bp-mobile) {
+.review-form {
+  &__note {
+    @include body-sm;
+
+    & {
+      margin-bottom: 10px;
+    }
+  }
+
+  &__text-input {
+    margin-bottom: 10px;
+
+    label {
+      @include body-sm;
+    }
+
+    input {
+      @include body-sm;
+      padding-bottom: 5px;
+    }
+
+    &:has(input:focus),
+    &--dirty {
+      label {
+        bottom: 30px;
+      }
+    }
+  }
+
+  &__checkbox-input {
+    margin-bottom: 10px;
+  }
+
+  &__rating-input {
+    margin-bottom: 15px;
+
+    span {
+      @include body-sm;
+      margin-bottom: 5px;
+    }
+  }
+}
 }
 </style>

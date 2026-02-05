@@ -7,9 +7,9 @@
       <nav class="header__menu">
         <ul class="header__menu-list">
           <li class="header__menu-item">
-            <RouterLink class="header__menu-link" to="/products"
-              >Shop</RouterLink
-            >
+            <RouterLink class="header__menu-link" to="/products">
+              Shop
+            </RouterLink>
           </li>
         </ul>
       </nav>
@@ -20,7 +20,12 @@
             <svg width="21" height="21">
               <use xlink:href="@/assets/icons/primary-icons.svg#cart" />
             </svg>
-            <span class="header__actions-counter"></span>
+            <span
+              class="header__actions-counter"
+              v-if="cartStore.productsQuantity"
+            >
+              {{ cartStore.productsQuantity }}
+            </span>
           </button>
         </li>
         <li class="header__actions-item">
@@ -38,11 +43,25 @@
           </button>
         </li>
       </ul>
+      <AppNotification
+        v-if="windowWidth > 576 && notificationStore.notification"  
+        :notification-data="notificationStore.notification"
+        class-name="header__notification"
+      />
     </div>
   </header>
 </template>
 
-<script setup></script>
+<script setup>
+import { useCartStore } from '@/state/useCartStore';
+import { useWindowSize } from '@/composables/useWindowSize';
+import AppNotification from '@/components/AppNotification.vue';
+import { useNotificationStore } from '@/state/useNotificationStore';
+
+const cartStore = useCartStore();
+const { windowWidth } = useWindowSize();
+const notificationStore = useNotificationStore();
+</script>
 
 <style lang="scss">
 .header {
@@ -52,6 +71,7 @@
     display: flex;
     align-items: center;
     border-bottom: 1px solid $clr-gray;
+    position: relative;
   }
 
   &__logo {
@@ -108,6 +128,7 @@
       border: 1px solid black;
       height: 11px;
       width: 11px;
+      display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
@@ -131,6 +152,11 @@
         display: none;
       }
     }
+  }
+
+  &__notification {
+    position: absolute;
+    top: 100%;
   }
 }
 

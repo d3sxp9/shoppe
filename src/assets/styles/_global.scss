@@ -53,7 +53,7 @@ body {
   font-style: normal;
 }
 
-@media (max-width: calc($container-width + 32px)) {
+@media (max-width: $bp-xl) {
   body {
     padding-right: 16px;
     padding-left: 16px;

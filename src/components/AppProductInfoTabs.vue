@@ -91,7 +91,7 @@
             </div>
           </div>
         </div>
-        <AppReviewForm />
+        <AppReviewForm class-name="reviews-content__add-review-block" />
       </div>
     </div>
   </div>
@@ -129,6 +129,7 @@ const activeTab = ref(TAB_NAMES.DESCRIPTION);
       color: $clr-dark-gray;
       padding-bottom: 34px;
       margin-bottom: -1px;
+      border-bottom: 1px solid transparent;
     }
 
     &--active {
@@ -210,6 +211,38 @@ const activeTab = ref(TAB_NAMES.DESCRIPTION);
       &__text {
         @include heading-5;
         color: $clr-dark-gray;
+      }
+    }
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .information-tabs {
+    .reviews-content {
+      display: flex;
+      flex-direction: column-reverse;
+
+      &__reviews-title {
+        margin-bottom: 21px;
+      }
+
+      &__add-review-block {
+        margin-bottom: 62px;
+      }
+    }
+  }
+}
+
+@media (max-width: $bp-tablet) {
+  .information-tabs {
+    &__controls {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__control {
+      &:not(:last-child) {
+        margin-right: 0;
       }
     }
   }

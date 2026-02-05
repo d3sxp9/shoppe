@@ -40,7 +40,13 @@ export function useProductDetails({ documentId }) {
     const rawRes = sum / reviews.length;
 
     return Math.round(rawRes * 2) / 2;
-  })
+  });
 
-  return { productData, productImages, averageRating, similarItems, isProductDataLoading };
+  return {
+    productData,
+    productImages,
+    averageRating,
+    similarItems,
+    isProductDataLoading,
+  };
 }

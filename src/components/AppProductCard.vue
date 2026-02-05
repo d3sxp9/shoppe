@@ -1,5 +1,8 @@
 <template>
-  <div class="product-card">
+  <div
+    :class="className"
+    class="product-card"
+  >
     <div
       class="product-card__cover"
       :style="{ 'background-image': 'url(' + product.image + ')' }"
@@ -36,8 +39,9 @@
 </template>
 
 <script setup>
-const { product } = defineProps({
+const { product, className } = defineProps({
   product: Object,
+  className: String,
 });
 
 const emit = defineEmits(['get-details']);

@@ -3,6 +3,7 @@
     <button
       class="counter__decrease"
       @click="handleDecreaseCount"
+      :disabled="modelValue <= 1"
     >-</button>
     <input
       class="counter__input"
@@ -14,12 +15,16 @@
     <button
       class="counter__increase"
       @click="handleIncreaseCount"
+      :disabled="modelValue >= maxValue"
     >+</button>
   </div>
 </template>
 
 <script setup>
-const props = defineProps(['modelValue']);
+const { modelValue, maxValue } = defineProps({
+  modelValue: Number,
+  maxValue: Number,
+});
 const emit = defineEmits(['update:modelValue']);
 
 function handleInputChange(event) {
@@ -28,18 +33,17 @@ function handleInputChange(event) {
 }
 
 function handleIncreaseCount() {
-  emit('update:modelValue', props.modelValue + 1);
+  emit('update:modelValue', modelValue + 1);
 }
 
 function handleDecreaseCount() {
-  emit('update:modelValue', props.modelValue - 1);
+  emit('update:modelValue', modelValue - 1);
 }
 </script>
 
 <style lang="scss">
   .counter {
     display: flex;
-    height: 100%;
 
     &__decrease,
     &__input,
@@ -52,6 +56,11 @@ function handleDecreaseCount() {
       align-items: center;
       justify-content: center;
       text-align: center;
+    }
+
+    &__decrease:disabled,
+    &__increase:disabled {
+      cursor: not-allowed;
     }
 
     &__decrease {
