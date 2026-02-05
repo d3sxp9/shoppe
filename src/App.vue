@@ -1,5 +1,5 @@
 <script setup>
-
+// const myVar = 'Hello World';
 </script>
 
 <template>
@@ -7,10 +7,10 @@
 </template>
 
 <style lang="scss">
-  .test {
-    @include heading-1;
-    & {
-      color: $clr-accent;
-    }
+.test {
+  @include heading-1;
+  & {
+    color: $clr-accent;
   }
+}
 </style>
