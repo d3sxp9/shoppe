@@ -33,13 +33,13 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { onMounted, onUnmounted } from 'vue';
 import { RouterLink } from 'vue-router';
 
-const props = defineProps({ className: String });
-defineEmits(['close-menu']);
+const props = defineProps<{ className?: string }>();
+defineEmits<{ (e: 'close-menu'): void }>();
 
 onMounted(() => {
   document.body.style.overflow = 'hidden';
@@ -49,7 +49,10 @@ onUnmounted(() => {
   document.body.style.overflow = 'auto';
 });
 
-const mobileMenuClasses = computed(() => [props.className, 'mobile-menu']);
+const mobileMenuClasses = computed<(string | undefined)[]>(() => [
+  props.className,
+  'mobile-menu',
+]);
 </script>
 
 <style lang="scss" src="./AppMobileMenu.scss"></style>

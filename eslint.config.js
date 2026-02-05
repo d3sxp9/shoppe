@@ -1,28 +1,15 @@
-import js from '@eslint/js';
-import globals from 'globals';
-import pluginVue from 'eslint-plugin-vue';
-import { defineConfig, globalIgnores } from 'eslint/config';
+import js from "@eslint/js";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import pluginVue from "eslint-plugin-vue";
+import { defineConfig, globalIgnores } from "eslint/config";
+
 
 export default defineConfig([
-  {
-    files: ['**/*.{js,mjs,cjs,vue}'],
-    plugins: { js },
-    extends: ['js/recommended'],
-  },
-  {
-    files: ['**/*.{js,mjs,cjs,vue}'],
-    languageOptions: {
-      globals: globals.browser
-    },
-  },
-  {
-    files: ['vite.config.js'],
-    languageOptions: {
-      globals: {
-        ...globals.node,
-      }
-    }
-  },
-  pluginVue.configs['flat/essential'],
-  globalIgnores(['src/assets/**/*'], 'Ignore assets directory'),
+  { files: ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"], plugins: { js }, extends: ["js/recommended"] },
+  { files: ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"], languageOptions: { globals: globals.browser } },
+  tseslint.configs.recommended,
+  pluginVue.configs["flat/essential"],
+  { files: ["**/*.vue"], languageOptions: { parserOptions: { parser: tseslint.parser } } },
+  globalIgnores(["src/env.d.ts"], "Ignore default .env type declaration"),
 ]);

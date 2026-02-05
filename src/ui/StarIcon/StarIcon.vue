@@ -13,7 +13,7 @@
     <defs>
       <linearGradient :id="gradientId" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="50%" stop-color="black" />
-        <stop offset="50%" stop-color="transparent"/>
+        <stop offset="50%" stop-color="transparent" />
       </linearGradient>
     </defs>
     <path
@@ -39,17 +39,17 @@
   </svg>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 
-const props = defineProps({ state: String });
+const props = defineProps<{ state: string }>();
 
-const gradientId = 'half-filled-gradient';
-const mainColor = 'black';
+const gradientId: string = 'half-filled-gradient';
+const mainColor: string = 'black';
 
-const computedFill = computed(() => {
+const computedFill = computed<string>(() => {
   if (props.state === 'filled') return mainColor;
   if (props.state === 'half') return `url(#${gradientId})`;
   return 'none';
-})
+});
 </script>

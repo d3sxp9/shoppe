@@ -1,26 +1,21 @@
 <template>
-  <AppHeader
-    @open-cart="isCartOpen = true"
-  />
+  <AppHeader @open-cart="isCartOpen = true" />
   <div class="main-content">
     <RouterView />
   </div>
   <AppFooter />
 
   <Teleport to="body">
-    <AppShoppingCart
-      v-if="isCartOpen"
-      @close-cart="isCartOpen = false"  
-    />
+    <AppShoppingCart v-if="isCartOpen" @close-cart="isCartOpen = false" />
   </Teleport>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue';
 import { RouterView } from 'vue-router';
-import { AppHeader, AppFooter, AppShoppingCart } from '@/components'
+import { AppHeader, AppFooter, AppShoppingCart } from '@/components';
 
-const isCartOpen = ref(false);
+const isCartOpen = ref<boolean>(false);
 </script>
 
 <style lang="scss" src="./App.scss"></style>

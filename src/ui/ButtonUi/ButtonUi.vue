@@ -8,77 +8,25 @@
   </button>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
+import type { ButtonUiProps } from './ButtonUiProps.type';
 
-/**
- * Custom Button component
- */
-const props = defineProps({
-  /**
-   * Classes from Parent component
-   */
-  className: {
-    type: String
-  },
-  /**
-   * Whether the button is disabled
-   */
-  disabled: {
-    type: Boolean,
-    default: false,
-  },
-  /**
-   * Whether the button is already selected
-   */
-  selected: {
-    type: Boolean,
-    default: false,
-  },
-  /**
-   * Whether the button have style "width: 100%"
-   */
-  fullWidth: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * The size of the Button
-   * @values sm, md, lg
-   */
-  size: {
-    type: String,
-    default: 'sm',
-  },
-  /**
-   * Whether the button is filled
-   */
-  filled: {
-    type: Boolean,
-    default: false,
-  },
-  /**
-   * Whether the button is have 'white' primary color
-   */
-  white: {
-    type: Boolean,
-    default: false,
-  },
-});
+const props = withDefaults(defineProps<ButtonUiProps>(), { size: 'sm' });
 
 const computedClasses = computed(() => [
   props.className,
   'ui-btn',
   `ui-btn--${{ sm: 'sm', md: 'md', lg: 'lg' }[props.size]}`,
-  `ui-btn--${ props.filled ? 'filled' : 'transparent' }`,
-  `ui-btn--${ props.white ? 'white' : 'black' }`,
+  `ui-btn--${props.filled ? 'filled' : 'transparent'}`,
+  `ui-btn--${props.white ? 'white' : 'black'}`,
   {
     'ui-btn--selected': props.selected,
     'ui-btn--full-width': props.fullWidth,
   },
 ]);
 
-defineEmits(['click']);
+defineEmits<{ (e: 'click'): void }>();
 </script>
 
 <style lang="scss" src="./ButtonUi.scss"></style>

@@ -4,23 +4,25 @@ import { defineStore } from 'pinia';
 export const useFavoritesStore = defineStore(
   'favorites',
   () => {
-    const favorites = ref([]);
+    const favorites = ref<string[]>([]);
 
-    function addToFavorite(documentId) {
+    function addToFavorite(documentId: string): void {
       favorites.value.push(documentId);
     }
 
-    function removeFromFavorite(documentId) {
+    function removeFromFavorite(documentId: string): void {
       favorites.value = favorites.value.filter((item) => item !== documentId);
     }
 
-    function toggleFavorite(documentId) {
-      isInFavorites(documentId)
-        ? removeFromFavorite(documentId)
-        : addToFavorite(documentId);
+    function toggleFavorite(documentId: string): void {
+      if (isInFavorites(documentId)) {
+        removeFromFavorite(documentId);
+      } else {
+        addToFavorite(documentId);
+      }
     }
 
-    function isInFavorites(documentId) {
+    function isInFavorites(documentId: string): boolean {
       return favorites.value.includes(documentId);
     }
 

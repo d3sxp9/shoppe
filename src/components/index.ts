@@ -5,7 +5,7 @@ export { default as AppHeader } from './AppHeader/AppHeader.vue';
 export { default as AppImagesGallery } from './AppImagesGallery/AppImagesGallery.vue';
 export { default as AppMobileMenu } from './AppMobileMenu/AppMobileMenu.vue';
 export { default as AppNotification } from './AppNotification/AppNotification.vue';
-export { default as AppProductAccordeon } from './AppProductAccordeon/AppProductAccordeon.vue'
+export { default as AppProductAccordeon } from './AppProductAccordeon/AppProductAccordeon.vue';
 export { default as AppProductCard } from './AppProductCard/AppProductCard.vue';
 export { default as AppProductInfo } from './AppProductInfo/AppProductInfo.vue';
 export { default as AppProductTabs } from './AppProductTabs/AppProductTabs.vue';

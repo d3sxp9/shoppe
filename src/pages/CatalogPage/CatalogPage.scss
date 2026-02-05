@@ -52,6 +52,20 @@
     justify-content: center;
     padding-top: 50px;
   }
+
+  &__empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      @include heading-3;
+      & {
+        color: $clr-gray;
+      }
+    }
+  }
 }
 
 @media (max-width: $bp-lg) {

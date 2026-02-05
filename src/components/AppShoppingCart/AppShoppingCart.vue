@@ -1,8 +1,8 @@
 <template>
   <div class="shopping-cart">
-    <div class="shopping-cart__overlay" @click.stop="emit('closeCart')"></div>
+    <div class="shopping-cart__overlay" @click.stop="emit('close-cart')"></div>
     <div class="shopping-cart__wrapper">
-      <button class="shopping-cart__close" @click="emit('closeCart')">
+      <button class="shopping-cart__close" @click="emit('close-cart')">
         <svg width="16" height="10">
           <use xlink:href="@/assets/icons/primary-icons.svg#chevron-down" />
         </svg>
@@ -141,21 +141,22 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ButtonUi, LoaderUi } from '@/ui';
 import { useCartStore } from '@/state/useCartStore';
-import { getProductInfo } from '@/services/api';
+import { ApiRequestError, getProductInfo } from '@/services/api';
 import { formatPrice, calculateDiscountedPrice } from '@/utils';
+import type { GetProductInfoResult } from '@/services/api.types';
 
-const emit = defineEmits(['closeCart']);
+const emit = defineEmits<{ (e: 'close-cart'): void }>();
 const router = useRouter();
 const cartStore = useCartStore();
-const cartItems = ref(null);
-const isCartItemsLoading = ref(false);
+const cartItems = ref<GetProductInfoResult[] | null>(null);
+const isCartItemsLoading = ref<boolean>(false);
 
-function getItemsInCartQuantity(documentId) {
+function getItemsInCartQuantity(documentId: string) {
   const item = cartStore.cart.find((item) => item.documentId === documentId);
 
   return item ? item.quantity : 0;
@@ -169,7 +170,7 @@ const isCartLoadedAndNotEmpty = computed(
 const isCartLoadedButEmpty = computed(
   () =>
     (!isCartItemsLoading.value && !cartItems.value) ||
-    (!isCartItemsLoading.value && cartItems.value.length === 0),
+    (!isCartItemsLoading.value && cartItems.value?.length === 0),
 );
 
 const isTotalDiscountedPriceShown = computed(
@@ -212,33 +213,49 @@ onMounted(async () => {
 
   isCartItemsLoading.value = true;
 
-  cartItems.value = await Promise.all(
-    cartStore.cart.map((item) =>
-      getProductInfo({ documentId: item.documentId }),
-    ),
-  );
-
-  isCartItemsLoading.value = false;
+  try {
+    cartItems.value = await Promise.all(
+      cartStore.cart.map((item) =>
+        getProductInfo({ documentId: item.documentId }),
+      ),
+    );
+  } catch (err) {
+    if (err instanceof ApiRequestError) {
+      console.error(err.errorMessage);
+    } else if (err instanceof Error) {
+      console.error(err.message);
+    } else {
+      console.error(err);
+    }
+  } finally {
+    isCartItemsLoading.value = false;
+  }
 });
 
 onUnmounted(() => {
   document.body.style.overflow = 'auto';
 });
 
-function handleDeleteFromCart(documentId) {
-  cartItems.value = cartItems.value.filter(
-    (item) => item.data.documentId !== documentId,
-  );
+function handleDeleteFromCart(documentId: string) {
+  if (
+    cartItems.value &&
+    cartItems.value.some((item) => item.data.documentId === documentId)
+  ) {
+    cartItems.value = cartItems.value.filter(
+      (item) => item.data.documentId !== documentId,
+    );
+  }
+
   cartStore.removeFromCart({ documentId });
 }
 
-function handleViewCartClick() {
-  emit('closeCart');
+function handleViewCartClick(): void {
+  emit('close-cart');
   router.push('/');
 }
 
-function handleGoShoppingClick() {
-  emit('closeCart');
+function handleGoShoppingClick(): void {
+  emit('close-cart');
   router.push('/products');
 }
 </script>

@@ -86,25 +86,28 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue';
 import { StarIcon } from '@/ui';
 import { AppReviewForm } from '@/components';
+import type { PopulatedProduct } from '@/types/populatedProduct.type';
 
-const { productData, className } = defineProps({
-  productData: Object,
-  className: String,
-});
+const props = defineProps<{
+  productData: PopulatedProduct;
+  className?: string;
+}>();
 
 const TAB_NAMES = {
   DESCRIPTION: 'description',
   INFORMATION: 'information',
   REVIEWS: 'reviews',
-};
+} as const;
 
-const activeTab = ref(TAB_NAMES.DESCRIPTION);
+type TabNames = (typeof TAB_NAMES)[keyof typeof TAB_NAMES];
 
-const tabsClasses = computed(() => [className, 'tabs']);
+const activeTab = ref<TabNames>(TAB_NAMES.DESCRIPTION);
+
+const tabsClasses = computed(() => [props.className, 'tabs']);
 
 const descriptionTabControlClasses = computed(() => [
   'tabs__control',
@@ -127,7 +130,7 @@ const reviewsTabControlClasses = computed(() => [
   },
 ]);
 
-function getStarState(index, value) {
+function getStarState(index: number, value: number): string {
   return index > value ? 'empty' : 'filled';
 }
 </script>

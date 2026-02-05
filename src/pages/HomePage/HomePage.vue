@@ -1,5 +1,5 @@
 <template>
-  <div class="home-wrapper" v-if="isContentLoaded">
+  <div class="home-wrapper" v-if="slidesData && isContentLoaded">
     <AppSlider :slides-data="slidesData" />
     <section class="latest">
       <div class="latest__container container">
@@ -22,7 +22,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { AppSlider, AppProductCard } from '@/components';
 import { LoaderUi } from '@/ui';
@@ -32,7 +32,7 @@ import { useHomeProducts } from '@/composables/useHomeProducts';
 const { slidesData, isSlidesLoading } = useSlidesData();
 const { productsData, isProductsLoading } = useHomeProducts();
 
-const isContentLoaded = computed(
+const isContentLoaded = computed<boolean | null>(
   () =>
     productsData.value &&
     !isProductsLoading.value &&

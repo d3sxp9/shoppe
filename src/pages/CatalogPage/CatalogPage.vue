@@ -19,7 +19,7 @@
           <div class="catalog__loader" v-if="isLoaderVisible">
             <LoaderUi />
           </div>
-          <div class="catalog__items" v-else-if="catalogData">
+          <div class="catalog__items" v-else-if="isCatalogItemsShown">
             <AppProductCard
               class-name="catalog__item"
               v-for="catalogItem in catalogData"
@@ -28,11 +28,14 @@
               :disabled="isCatalogLoading"
             />
           </div>
+          <div class="catalog__empty" v-else>
+            <span>Nothing was found.</span>
+          </div>
           <AppCatalogPagination
             class-name="catalog__pagination"
             v-if="isPaginationVisible"
             :current-page="currentPage"
-            :pages-count="paginationData.pageCount"
+            :pages-count="paginationData!.pageCount"
             :disabled="isCatalogLoading"
             @page-change="goToPage"
           />
@@ -42,7 +45,7 @@
   </main>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue';
 import {
   AppProductCard,
@@ -61,6 +64,10 @@ const { currentPage, goToPage } = useCatalogPagination();
 const { filters } = useCatalogFilters();
 
 const isFiltersOpen = ref(false);
+
+const isCatalogItemsShown = computed(
+  () => catalogData.value && catalogData.value.length > 0,
+);
 
 const isFiltersVisible = computed(
   () => isFiltersOpen.value || windowWidth.value > 1024,

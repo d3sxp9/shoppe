@@ -86,25 +86,28 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue';
 import { StarIcon } from '@/ui';
 import { AppReviewForm } from '@/components';
+import type { PopulatedProduct } from '@/types/populatedProduct.type';
 
-const props = defineProps({
-  productData: Object,
-  className: String,
-});
+const props = defineProps<{
+  productData: PopulatedProduct;
+  className?: string;
+}>();
 
 const TAB_NAMES = {
   DESCRIPTION: 'description',
   INFORMATION: 'information',
   REVIEWS: 'reviews',
-};
+} as const;
 
-const activeTab = ref(null);
+type TabName = (typeof TAB_NAMES)[keyof typeof TAB_NAMES];
 
-function handleSwithTab(tabName) {
+const activeTab = ref<TabName | null>(null);
+
+function handleSwithTab(tabName: TabName) {
   if (activeTab.value === tabName) {
     activeTab.value = null;
   } else {
@@ -112,7 +115,10 @@ function handleSwithTab(tabName) {
   }
 }
 
-const accordeonClasses = computed(() => [props.className, 'accordeon']);
+const accordeonClasses = computed<(string | undefined)[]>(() => [
+  props.className,
+  'accordeon',
+]);
 
 const descriptionAccordeonBlockClasses = computed(() => [
   'accordeon__block',

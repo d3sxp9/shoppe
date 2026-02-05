@@ -12,6 +12,17 @@
   &__price {
     @include heading-4;
     color: $clr-accent;
+
+    &-raw {
+      &--crossed {
+        text-decoration: line-through;
+        color: $clr-gray;
+      }
+    }
+
+    &-discounted {
+      margin-left: 10px;
+    }
   }
 
   &__inner-wrapper {

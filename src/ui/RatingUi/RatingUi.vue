@@ -10,18 +10,15 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { StarIcon } from '@/ui';
 
-const props = defineProps({
-  modelValue: Number,
-  className: String,
-});
+const props = defineProps<{ modelValue: number; className?: string }>();
 
-defineEmits(['update:modelValue']);
+defineEmits<{ (e: 'update:modelValue', value: number): void }>();
 
-function getStarState(index) {
+function getStarState(index: number): string {
   if (props.modelValue >= index) return 'filled';
   return 'empty';
 }

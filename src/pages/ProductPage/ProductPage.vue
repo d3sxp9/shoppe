@@ -7,7 +7,7 @@
       <div class="product__info">
         <AppImagesGallery
           class-name="product__images-gallery"
-          :images="productImages"
+          :images="productImages!"
         />
         <AppProductInfo
           class-name="product__primary-info"
@@ -47,8 +47,8 @@
   </main>
 </template>
 
-<script setup>
-import { useRoute, RouterLink } from 'vue-router';
+<script setup lang="ts">
+import { RouterLink } from 'vue-router';
 import {
   AppImagesGallery,
   AppProductInfo,
@@ -59,9 +59,7 @@ import {
 import { useProductDetails } from '@/composables/useProductDetails';
 import { useWindowSize } from '@/composables/useWindowSize';
 import { provide } from 'vue';
-
-const route = useRoute();
-const documentId = route.params.id;
+import { sumbitReviewKey } from './submitReviewInjectionKey';
 
 const {
   productData,
@@ -70,17 +68,11 @@ const {
   similarItems,
   isProductDataLoading,
   addReview,
-} = useProductDetails({
-  documentId,
-});
+} = useProductDetails();
 
 const { isMobileDevice } = useWindowSize();
 
-function handleSubmitReview(reviewFormData) {
-  addReview({...reviewFormData, documentId})
-}
-
-provide('submitReview', handleSubmitReview)
+provide(sumbitReviewKey, addReview);
 </script>
 
 <style lang="scss" src="./ProductPage.scss"></style>

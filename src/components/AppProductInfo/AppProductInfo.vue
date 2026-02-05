@@ -1,7 +1,15 @@
 <template>
   <div :class="productInfoClasses">
     <span class="product-info__title">{{ props.productData.title }}</span>
-    <span class="product-info__price"> &dollar; {{ rawPrice }} </span>
+    <div class="product-info__price">
+      <span :class="priceClasses"> &dollar; {{ rawPrice }} </span>
+      <span
+        class="product-info__price-discounted"
+        v-if="props.productData.discountPercent"
+      >
+        &dollar; {{ discountedPrice }}
+      </span>
+    </div>
     <div class="product-info__inner-wrapper">
       <div class="product-info__rating">
         <span class="product-info__rating-stars">
@@ -18,10 +26,7 @@
       </div>
       <div :class="productInfoAboutClasses">
         <span>{{ props.productData.description }}</span>
-        <button
-          v-if="props.isMobile"
-          @click="isAboutOpen = !isAboutOpen"
-        >
+        <button v-if="props.isMobile" @click="isAboutOpen = !isAboutOpen">
           View {{ productInfoVisibilityTogglerText }}
           <svg width="8" height="5">
             <use xlink:href="@/assets/icons/primary-icons.svg#chevron-down" />
@@ -69,18 +74,20 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue';
 import { StarIcon, CounterUi, ButtonUi } from '@/ui';
 import { useFavoritesStore } from '@/state/useFavoritesStore';
 import { useCartStore } from '@/state/useCartStore';
+import type { PopulatedProduct } from '@/types/populatedProduct.type';
+import { calculateDiscountedPrice, formatPrice } from '@/utils';
 
-const props = defineProps({
-  productData: Object,
-  averageRating: Number,
-  className: String,
-  isMobile: Boolean,
-});
+const props = defineProps<{
+  productData: PopulatedProduct;
+  averageRating: number;
+  className?: string;
+  isMobile: boolean;
+}>();
 
 const favoritesStore = useFavoritesStore();
 const cartStore = useCartStore();
@@ -88,12 +95,28 @@ const cartStore = useCartStore();
 const localProductQuantity = ref(1);
 const isAboutOpen = ref(false);
 
-function getStarState(index) {
+function getStarState(index: number) {
   if (index + 1 <= props.averageRating) return 'filled';
   if (index < props.averageRating && props.averageRating < index + 1)
     return 'half';
   return 'empty';
 }
+
+const discountedPrice = computed(() =>
+  props.productData.discountPercent
+    ? formatPrice(
+        calculateDiscountedPrice(
+          props.productData.price,
+          props.productData.discountPercent,
+        ),
+      )
+    : props.productData.price,
+);
+
+const priceClasses = computed(() => [
+  'product-info__price-raw',
+  { 'product-info__price-raw--crossed': props.productData.discountPercent },
+]);
 
 const productInfoClasses = computed(() => [props.className, 'product-info']);
 
@@ -124,19 +147,20 @@ const addToCartBtnText = computed(() =>
 
 const quantityBinding = computed({
   get() {
-    return cartStore.isInCart({ documentId: props.productData.documentId })
-      ? cartStore.cart.find(
-          (item) => item.documentId === props.productData.documentId,
-        ).quantity
-      : localProductQuantity.value;
+    const itemInCart = cartStore.findItemInCart({
+      documentId: props.productData.documentId,
+    });
+    return itemInCart ? itemInCart.quantity : localProductQuantity.value;
   },
   set(value) {
-    cartStore.isInCart({ documentId: props.productData.documentId })
-      ? cartStore.setQuantity({
-          documentId: props.productData.documentId,
-          value,
-        })
-      : (localProductQuantity.value = value);
+    const itemInCart = cartStore.findItemInCart({
+      documentId: props.productData.documentId,
+    });
+    if (itemInCart) {
+      itemInCart.quantity = value;
+    } else {
+      localProductQuantity.value = value;
+    }
   },
 });
 
@@ -156,12 +180,16 @@ const productCategories = computed(() =>
 );
 
 function handleAddToCart() {
-  if (cartStore.isInCart({ documentId: props.productData.documentId })) {
-    props.windowWidth <= 576
-      ? (localProductQuantity.value = 1)
-      : (localProductQuantity.value = cartStore.cart.find(
-          (item) => item.documentId === props.productData.documentId,
-        ).quantity);
+  const itemInCart = cartStore.findItemInCart({
+    documentId: props.productData.documentId,
+  });
+
+  if (itemInCart) {
+    if (props.isMobile) {
+      localProductQuantity.value = 1;
+    } else {
+      localProductQuantity.value = itemInCart.quantity;
+    }
     cartStore.removeFromCart({ documentId: props.productData.documentId });
   } else {
     cartStore.addToCart({

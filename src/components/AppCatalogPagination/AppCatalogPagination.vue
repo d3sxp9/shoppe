@@ -29,17 +29,17 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 
-const props = defineProps({
-  className: String,
-  currentPage: Number,
-  pagesCount: Number,
-  disabled: Boolean,
-});
+const props = defineProps<{
+  className?: string;
+  currentPage: number;
+  pagesCount: number;
+  disabled: boolean;
+}>();
 
-defineEmits(['page-change']);
+defineEmits<{ (e: 'page-change', value: number): void }>();
 
 const paginationClasses = computed(() => [
   props.className,
@@ -47,11 +47,11 @@ const paginationClasses = computed(() => [
   { 'pagination--disabled': props.disabled },
 ]);
 
-const isPrevBtnDisabled = computed(
+const isPrevBtnDisabled = computed<boolean>(
   () => props.currentPage === 1 || props.disabled,
 );
 
-const isNextBtnDisabled = computed(
+const isNextBtnDisabled = computed<boolean>(
   () => props.currentPage === props.pagesCount || props.disabled,
 );
 </script>

@@ -20,10 +20,7 @@
             <use xlink:href="@/assets/icons/primary-icons.svg#cart" />
           </svg>
         </button>
-        <button
-          class="product-card__action"
-          @click="handleGoToProductPage"
-        >
+        <button class="product-card__action" @click="handleGoToProductPage">
           <svg width="32" height="18">
             <use xlink:href="@/assets/icons/primary-icons.svg#eye" />
           </svg>
@@ -67,34 +64,39 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import { useCartStore } from '@/state/useCartStore';
 import { useFavoritesStore } from '@/state/useFavoritesStore';
 import { formatPrice, calculateDiscountedPrice } from '@/utils';
+import type { Product } from '@/types/product.type';
+
+type AppProductCardProps = {
+  product: Product;
+  className?: string;
+  disabled?: boolean;
+};
 
 const router = useRouter();
 const cartStore = useCartStore();
 const favoritesStore = useFavoritesStore();
 
-const props = defineProps({
-  product: Object,
-  className: String,
-  disabled: Boolean,
+const props = withDefaults(defineProps<AppProductCardProps>(), {
+  disabled: false,
 });
 
-const isProductInCart = computed(() =>
+const isProductInCart = computed<boolean>(() =>
   cartStore.isInCart({ documentId: props.product.documentId }),
 );
 
-const isProductInFavorites = computed(() =>
+const isProductInFavorites = computed<boolean>(() =>
   favoritesStore.isInFavorites(props.product.documentId),
 );
 
 const rawPrice = computed(() => formatPrice(props.product.price));
 
-const discountedPrice = computed(() =>
+const discountedPrice = computed<string>(() =>
   formatPrice(
     calculateDiscountedPrice(
       props.product.price,
@@ -103,7 +105,9 @@ const discountedPrice = computed(() =>
   ),
 );
 
-const productLink = computed(() => `/products/${props.product.documentId}`);
+const productLink = computed<string>(
+  () => `/products/${props.product.documentId}`,
+);
 
 const productCardClasses = computed(() => [
   props.className,
@@ -140,16 +144,18 @@ const productCardPrimaryPriceClasses = computed(() => [
   },
 ]);
 
-function handleCartClick() {
-  isProductInCart.value
-    ? cartStore.removeFromCart({ documentId: props.product.documentId })
-    : cartStore.addToCart({
-        documentId: props.product.documentId,
-        productName: props.product.title,
-      });
+function handleCartClick(): void {
+  if (isProductInCart.value) {
+    cartStore.removeFromCart({ documentId: props.product.documentId });
+  } else {
+    cartStore.addToCart({
+      documentId: props.product.documentId,
+      productName: props.product.title,
+    });
+  }
 }
 
-function handleGoToProductPage() {
+function handleGoToProductPage(): void {
   router.push(productLink.value);
 }
 </script>

@@ -1,32 +1,36 @@
 <template>
-  <div v-if="props.images" :class="imageGalleryClasses">
+  <div v-if="isGalleryShown" :class="imageGalleryClasses">
     <div class="image-gallery__thumbnails">
       <img
         class="image-gallery__thumbnail"
         v-for="(url, index) of galleryState.thumbnails"
-        :key="url"
-        :src="url"
+        :key="url!"
+        :src="url!"
         alt="product picture"
         @click="handleChangeImage(index)"
       />
     </div>
     <img
       class="image-gallery__title-image"
-      :src="galleryState.mainImage"
+      :src="galleryState.mainImage!"
       alt="product picture"
     />
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { ProductImagesObject } from '@/composables/useProductDetails';
 import { ref, watch, computed } from 'vue';
 
-const props = defineProps({
-  className: String,
-  images: Object,
-});
+const props = defineProps<{
+  className?: string;
+  images: ProductImagesObject;
+}>();
 
-const galleryState = ref({
+const galleryState = ref<{
+  mainImage: string | null;
+  thumbnails: (string | null)[];
+}>({
   mainImage: null,
   thumbnails: [],
 });
@@ -40,7 +44,7 @@ watch(
   { immediate: true },
 );
 
-function handleChangeImage(index) {
+function handleChangeImage(index: number) {
   galleryState.value.mainImage = galleryState.value.thumbnails.splice(
     index,
     1,
@@ -48,7 +52,15 @@ function handleChangeImage(index) {
   )[0];
 }
 
-const imageGalleryClasses = computed(() => [props.className, 'image-gallery']);
+const imageGalleryClasses = computed<(string | undefined)[]>(() => [
+  props.className,
+  'image-gallery',
+]);
+
+const isGalleryShown = computed<boolean>(
+  () =>
+    !!galleryState.value.mainImage && galleryState.value.thumbnails.length > 0,
+);
 </script>
 
 <style lang="scss" src="./AppImagesGallery.scss"></style>

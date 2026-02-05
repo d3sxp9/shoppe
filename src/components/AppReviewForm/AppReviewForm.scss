@@ -14,6 +14,12 @@
     }
   }
 
+  &--invalid {
+    .review-form__note {
+      color: red;
+    }
+  }
+
   &__text-input {
     padding-top: 15px;
     position: relative;
@@ -44,6 +50,12 @@
     &--dirty {
       label {
         bottom: 42px;
+      }
+    }
+
+    &--invalid {
+      label {
+        color: red;
       }
     }
   }
@@ -96,6 +108,12 @@
       color: $clr-dark-gray;
       margin-bottom: 13px;
       display: block;
+    }
+
+    &--invalid {
+      span {
+        color: red;
+      }
     }
   }
 }

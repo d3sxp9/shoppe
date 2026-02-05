@@ -64,7 +64,7 @@
   </header>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue';
 import { AppNotification, AppMobileMenu } from '@/components';
 import { useCartStore } from '@/state/useCartStore';
@@ -78,13 +78,13 @@ const { isMobileDevice } = useWindowSize();
 
 const isMobileMenuOpen = ref(false);
 
-const emit = defineEmits(['open-cart']);
+const emit = defineEmits<{ (e: 'open-cart'): void }>();
 
 const isNotificationShown = computed(
   () => !isMobileDevice.value && notificationStore.notification,
 );
 
-const isMobileMenuShown = computed(
+const isMobileMenuShown = computed<boolean>(
   () => isMobileDevice.value && isMobileMenuOpen.value,
 );
 </script>

@@ -7,7 +7,10 @@
           placeholder="Search..."
           :value="searchValue"
           @input="
-            debouncedHandleFilterChange($event.target.value, 'searchQuery')
+            debouncedHandleFilterChange(
+              ($event.target as HTMLInputElement).value,
+              'searchQuery',
+            )
           "
         />
         <button type="submit">
@@ -19,7 +22,12 @@
       <select
         class="filters__sort"
         :value="sortValue"
-        @change="handleFilterChange($event.target.value, 'sortBy')"
+        @change="
+          handleFilterChange(
+            ($event.target as HTMLSelectElement).value,
+            'sortBy',
+          )
+        "
       >
         <option value="" disabled selected style="display: none">
           Sort By
@@ -35,7 +43,12 @@
             type="checkbox"
             id="on-sale-chkbx"
             :checked="props.modelValue.onSale"
-            @change="handleFilterChange($event.target.checked, 'onSale')"
+            @change="
+              handleFilterChange(
+                ($event.target as HTMLInputElement).checked,
+                'onSale',
+              )
+            "
           />
         </div>
         <div class="filters__param">
@@ -44,7 +57,12 @@
             type="checkbox"
             id="in-stock-chkbx"
             :checked="props.modelValue.inStock"
-            @change="handleFilterChange($event.target.checked, 'inStock')"
+            @change="
+              handleFilterChange(
+                ($event.target as HTMLInputElement).checked,
+                'inStock',
+              )
+            "
           />
         </div>
       </div>
@@ -70,23 +88,30 @@
   </aside>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { ButtonUi } from '@/ui';
-import { useCatalogFilters } from '@/composables/useCatalogFilters';
+import {
+  SORTING_OPTIONS,
+  type FiltersObject,
+} from '@/composables/useCatalogFilters';
 import { debounce } from '@/utils';
 
-const props = defineProps({ modelValue: Object, className: String });
-const emit = defineEmits(['update:modelValue', 'close-filters']);
-
-const { SORTING_OPTIONS } = useCatalogFilters();
+const props = defineProps<{ modelValue: FiltersObject; className: string }>();
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: FiltersObject): void;
+  (e: 'close-filters'): void;
+}>();
 
 const filtersClasses = computed(() => [props.className, 'filters']);
 
 const searchValue = computed(() => props.modelValue?.searchQuery ?? '');
 const sortValue = computed(() => props.modelValue?.sortBy ?? '');
 
-function handleFilterChange(value, field) {
+function handleFilterChange<K extends keyof FiltersObject>(
+  value: FiltersObject[K],
+  field: K,
+): void {
   emit('update:modelValue', {
     ...props.modelValue,
     [field]: value,
@@ -97,7 +122,7 @@ const debouncedHandleFilterChange = debounce((value, field) => {
   handleFilterChange(value, field);
 }, 1000);
 
-function handleResetFilters() {
+function handleResetFilters(): void {
   emit('update:modelValue', {
     ...props.modelValue,
     searchQuery: '',

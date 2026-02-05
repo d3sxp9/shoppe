@@ -4,7 +4,7 @@ import { defineStore } from 'pinia';
 export const useReviewFormStore = defineStore(
   'reviewForm',
   () => {
-    const name = ref('');
+    const name = ref<string>('');
 
     return { name };
   },

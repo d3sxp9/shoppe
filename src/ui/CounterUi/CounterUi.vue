@@ -24,23 +24,20 @@
   </div>
 </template>
 
-<script setup>
-const props = defineProps({
-  modelValue: Number,
-  maxValue: Number,
-});
-const emit = defineEmits(['update:modelValue']);
+<script setup lang="ts">
+const props = defineProps<{ modelValue: number; maxValue: number }>();
+const emit = defineEmits<{ (e: 'update:modelValue', value: number): void }>();
 
-function handleInputChange(event) {
-  const newValue = parseInt(event.target.value, 10);
+function handleInputChange(event: Event): void {
+  const newValue = parseInt((event.target as HTMLInputElement).value, 10);
   emit('update:modelValue', newValue);
 }
 
-function handleIncreaseCount() {
+function handleIncreaseCount(): void {
   emit('update:modelValue', props.modelValue + 1);
 }
 
-function handleDecreaseCount() {
+function handleDecreaseCount(): void {
   emit('update:modelValue', props.modelValue - 1);
 }
 </script>

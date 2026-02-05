@@ -30,7 +30,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { Swiper, SwiperSlide } from 'swiper/vue';
@@ -40,28 +40,34 @@ import 'swiper/css/pagination';
 import { ButtonUi } from '@/ui';
 import { useWindowSize } from '@/composables/useWindowSize';
 import { formatPrice } from '@/utils';
+import type { PopulatedSlide } from '@/types/populatedSlide.type';
+import type { PaginationOptions } from 'swiper/types';
 
-const props = defineProps({
-  slidesData: Array,
-})
+type AppSliderProps = {
+  slidesData: PopulatedSlide[];
+};
+
+const props = defineProps<AppSliderProps>();
 
 const { isMobileDevice } = useWindowSize();
 
-const paginationConfig = {
+const paginationConfig: PaginationOptions = {
   el: '.slider__control',
   bulletClass: 'slider__controller',
   bulletActiveClass: 'slider__controller--active',
   clickable: true,
-  renderBullet: function (_, className) {
+  renderBullet: function (_: number, className: string): string {
     return `<button class="${className}"></button>`;
   },
 };
 
 const router = useRouter();
 
-const btnSize = computed(() => isMobileDevice.value ? 'sm' : 'lg');
+const btnSize = computed(() => (isMobileDevice.value ? 'sm' : 'lg'));
 
-const getSliderBgStyle = (url) => ({ 'background-image': 'url(' + url + ')' });
+const getSliderBgStyle = (url: string) => ({
+  'background-image': 'url(' + url + ')',
+});
 </script>
 
 <style lang="scss" src="./AppSlider.scss"></style>

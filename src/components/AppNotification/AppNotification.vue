@@ -4,7 +4,7 @@
       <use xlink:href="@/assets/icons/primary-icons.svg#notification-success" />
     </svg>
     <span class="notification__text">
-      {{ props.notificationData.text }}
+      {{ props.notificationData?.text }}
     </span>
     <button class="notification__link" @click="$emit('show-cart')">
       View Cart
@@ -12,15 +12,16 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { NotificationState } from '@/state/useNotificationStore';
 import { computed } from 'vue';
 
-const props = defineProps({
-  notificationData: Object,
-  className: String,
-});
+const props = defineProps<{
+  notificationData: NotificationState;
+  className: string;
+}>();
 
-defineEmits(['show-cart']);
+defineEmits<{ (e: 'show-cart'): void }>();
 
 const notificationClasses = computed(() => [props.className, 'notification']);
 </script>

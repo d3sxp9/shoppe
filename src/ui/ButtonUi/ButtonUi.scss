@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all .2s ease-in-out;
+  transition: all 0.2s ease-in-out;
 
   &--sm {
     border-radius: 4px;
@@ -17,7 +17,7 @@
     text-transform: uppercase;
     font-size: 12px;
   }
-  
+
   &--md {
     border-radius: 4px;
     font-weight: 700;
@@ -98,7 +98,7 @@
 
   &:disabled {
     cursor: not-allowed;
-    
+
     &.ui-btn--filled {
       &.ui-btn--black {
         background-color: $clr-dark-gray;
