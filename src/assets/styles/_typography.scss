@@ -3,6 +3,7 @@
 @mixin heading-1 {
   font-size: 33px;
   font-weight: $fw-medium;
+  line-height: normal;
 
   @media (max-width: $bp-mobile) {
     font-size: 20px;
@@ -48,11 +49,13 @@
 @mixin body-lg {
   font-size: 16px;
   font-weight: $fw-bold;
+  line-height: normal;
 }
 
 @mixin body-md {
   font-size: 14px;
   font-weight: $fw-regular;
+  line-height: normal;
 }
 
 @mixin body-sm {

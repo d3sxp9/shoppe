@@ -113,10 +113,6 @@
       &-icon {
         height: 12px;
       }
-
-      &-are-you-kidding-me {
-        display: block;
-      }
     }
   }
 }

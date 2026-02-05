@@ -3,10 +3,10 @@ import { getSlides } from "../services/api";
 
 export function useSlidesData() {
   let slidesData = ref(null);
-  let isSlidesLoading = false;
+  let isSlidesLoading = ref(false);
 
   onMounted(async () => {
-    isSlidesLoading = true;
+    isSlidesLoading.value = true;
 
     try {
       const res = await getSlides();
@@ -14,9 +14,9 @@ export function useSlidesData() {
     } catch (error) {
       console.error(error);
     } finally {
-      isSlidesLoading = false;
+      isSlidesLoading.value = false;
     }
-  })
+  });
 
   return { slidesData, isSlidesLoading };
 }

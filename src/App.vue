@@ -1,10 +1,10 @@
 <template>
-  <HeaderComponent />
+  <AppHeader />
   <RouterView />
-  <FooterComponent />
+  <AppFooter />
 </template>
 
 <script setup>
-import HeaderComponent from './components/HeaderComponent.vue';
-import FooterComponent from './components/FooterComponent.vue';
+import AppHeader from './components/AppHeader.vue';
+import AppFooter from './components/AppFooter.vue';
 </script>
