@@ -1,11 +1,18 @@
 <template>
-  <h1>HomePage Works!</h1>
+  <SliderComponent 
+    :slides-data="slidesData"
+    :is-slides-loading="isSlidesLoading"
+  />
 </template>
 
 <script setup>
+import SliderComponent from '../components/SliderComponent.vue';
+import { useSlidesData } from '../composables/useSlidesData';
+
+const { slidesData, isSlidesLoading } = useSlidesData();
 
 </script>
 
-<style>
+<style lang="scss">
 
 </style>
