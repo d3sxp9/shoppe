@@ -1,9 +1,12 @@
 <script setup>
-// const myVar = 'Hello World';
+import HeaderComponent from './components/HeaderComponent.vue';
+import FooterComponent from './components/FooterComponent.vue';
 </script>
 
 <template>
-  <h1 class="test">Hello World</h1>
+  <HeaderComponent />
+  <RouterView />
+  <FooterComponent />
 </template>
 
 <style lang="scss">
