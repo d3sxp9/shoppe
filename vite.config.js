@@ -13,16 +13,16 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@shoppe': path.resolve(new URL('./src', import.meta.url).pathname),
     }
   },
   css: {
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @use "@/assets/styles/variables.scss" as *;
-          @use "@/assets/styles/typography.scss" as *;
-          @use "@/assets/styles/mixins.scss" as *;
+          @use "@shoppe/shared/styles/variables.scss" as *;
+          @use "@shoppe/shared/styles/typography.scss" as *;
+          @use "@shoppe/shared/styles/mixins.scss" as *;
         `,
       },
     },
