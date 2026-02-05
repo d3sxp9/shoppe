@@ -81,26 +81,9 @@
       </header>
       <main class="main">
         <section class="slider">
-          <div class="slider__container container">
-            <div class="slider__items">
-              <div
-                class="slider__item slide"
-                style="background-image: url(./src/images/slide-1-bg.webp)"
-              >
-                <h3 class="slide__title">Gold big hoops</h3>
-                <span class="slide__price"> &dollar; 68,00 </span>
-                <button class="slide__action">View Product</button>
-              </div>
-            </div>
-            <div class="slider__control">
-              <button
-                class="slider__controller slider__controller--active"
-              ></button>
-              <button class="slider__controller"></button>
-              <button class="slider__controller"></button>
-              <button class="slider__controller"></button>
-              <button class="slider__controller"></button>
-            </div>
+          <div class="slider__container container swiper">
+            <div class="slider__items swiper-wrapper"></div>
+            <div class="slider__control"></div>
           </div>
         </section>
         <section class="latest">
@@ -357,5 +340,7 @@
         </div>
       </footer>
     </div>
+
+    <script type="module" src="./src/scripts/app.js"></script>
   </body>
 </html>

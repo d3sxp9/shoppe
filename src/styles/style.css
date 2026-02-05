@@ -307,9 +307,8 @@ body {
 .slider__container {
   position: relative;
 }
-.slider__items {
+.slider__items.swiper-wrapper {
   height: 646px;
-  overflow: hidden;
 }
 .slider__control {
   position: absolute;
@@ -319,6 +318,7 @@ body {
   height: 18px;
   bottom: 23px;
   width: 100%;
+  z-index: 10;
 }
 .slider__controller {
   width: 7px;
@@ -328,6 +328,7 @@ body {
   border-radius: 50%;
   display: block;
   flex: none;
+  transition: all 0.2s ease-in-out;
 }
 .slider__controller--active {
   width: 16px;
@@ -409,9 +410,12 @@ body {
 }
 
 @media (max-width: 576px) {
-  .slider__items {
-    height: 354px;
+  .slider {
     border-radius: 8px;
+    overflow: hidden;
+  }
+  .slider__items.swiper-wrapper {
+    height: 354px;
   }
   .slider__control {
     bottom: 8px;
