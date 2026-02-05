@@ -37,14 +37,15 @@
   }
 
   &__action {
+    color: $clr-black;
+    transition: color .2s ease-in-out;
+
     &:not(:last-child) {
       margin-right: 30px;
     }
 
-    &:first-child {
-      img {
-        width: 25px;
-      }
+    &[data-product-in-cart] {
+      color: $clr-accent;
     }
   }
 

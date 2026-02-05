@@ -39,6 +39,8 @@ export class ShoppingBag {
 
     if (!localStorage.getItem(this._LOCAL_STORAGE_KEY)) {
       localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify([]));
+    } else {
+      this._checkItemsInCart();
     }
 
     [this._desktopCartBtnElement, this._mobileCartBtnElement].forEach(
@@ -63,13 +65,20 @@ export class ShoppingBag {
     });
 
     this._addToCartBtnsArray.forEach((btn) => {
-      btn.addEventListener(
-        'click',
-        this._handleAddToCart.bind(this, +btn.dataset.productId)
-      );
+      btn.addEventListener('click', this._handleAddToCart.bind(this, btn));
     });
 
     this._updateShoppingCart();
+  }
+
+  _checkItemsInCart() {
+    const cart = JSON.parse(localStorage.getItem(this._LOCAL_STORAGE_KEY));
+    cart.forEach((item) => {
+      const targetButton = this._addToCartBtnsArray.find(
+        (btn) => +btn.dataset.productId === item.id
+      );
+      if (targetButton) targetButton.dataset.productInCart = '';
+    });
   }
 
   _handleShowAction() {
@@ -82,11 +91,19 @@ export class ShoppingBag {
     document.body.style.overflow = 'auto';
   }
 
-  _handleAddToCart(productId) {
+  _handleAddToCart(btn) {
+    if (btn.dataset.productInCart !== undefined) {
+      // delete btn.dataset.productInCart;
+      this._handleRemoveFromCart(+btn.dataset.productId);
+      return;
+    } else {
+      btn.dataset.productInCart = '';
+    }
+
     const currentState = JSON.parse(
       localStorage.getItem(this._LOCAL_STORAGE_KEY)
     );
-    const product = { id: +productId, quantity: 1 };
+    const product = { id: +btn.dataset.productId, quantity: 1 };
     if (currentState.find((item) => item.id === product.id)) return;
     const newState = [...currentState, product];
     localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify(newState));
@@ -101,6 +118,11 @@ export class ShoppingBag {
     const newState = currentState.filter((item) => item.id !== +productId);
     localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify(newState));
 
+    const targetButton = this._addToCartBtnsArray.find(
+      (btn) => +btn.dataset.productId === productId
+    );
+    delete targetButton.dataset.productInCart;
+
     this._updateShoppingCart();
   }
 
@@ -109,16 +131,16 @@ export class ShoppingBag {
       localStorage.getItem(this._LOCAL_STORAGE_KEY)
     );
 
-    const newState = currentState.map(item => {
+    const newState = currentState.map((item) => {
       if (item.id === +productId) {
         return {
           ...item,
-          quantity: item.quantity + 1
-        }
+          quantity: item.quantity + 1,
+        };
       } else {
         return item;
       }
-    })
+    });
 
     localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify(newState));
 
@@ -130,16 +152,16 @@ export class ShoppingBag {
       localStorage.getItem(this._LOCAL_STORAGE_KEY)
     );
 
-    const newState = currentState.map(item => {
+    const newState = currentState.map((item) => {
       if (item.id === +productId && item.quantity > 1) {
         return {
           ...item,
-          quantity: item.quantity - 1
-        }
+          quantity: item.quantity - 1,
+        };
       } else {
         return item;
       }
-    })
+    });
 
     localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify(newState));
 
@@ -166,7 +188,9 @@ export class ShoppingBag {
             .join(',')}</div>
           <div class="shopping-bag__item-qty">
             <label for="shopping-bag-qty-input">QTY:</label>
-            <button data-bag-action="decrease" data-product-id="${id}" ${quantity === 1 && 'disabled'}>-</button>
+            <button data-bag-action="decrease" data-product-id="${id}" ${
+      quantity === 1 && 'disabled'
+    }>-</button>
             <input type="text" id="shopping-bag-qty-input" disabled value="${quantity}" />
             <button data-bag-action="increase" data-product-id="${id}">+</button>
           </div>
@@ -184,7 +208,15 @@ export class ShoppingBag {
       );
       const { image, title, id, price, color, material } = findedItem;
 
-      return { image, title, id, price, color, material, quantity: item.quantity };
+      return {
+        image,
+        title,
+        id,
+        price,
+        color,
+        material,
+        quantity: item.quantity,
+      };
     });
 
     this._shoppingBagItemsContainer.innerHTML =
@@ -205,19 +237,23 @@ export class ShoppingBag {
       })
     );
 
-    [...document.querySelectorAll('[data-bag-action="increase"]')].forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this._handleIncreaseQuantity(+btn.dataset.productId);
-      })
-    });
-    
-    [...document.querySelectorAll('[data-bag-action="decrease"]')].forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this._handleDecreaseQuantity(+btn.dataset.productId);
-      })
-    });
+    [...document.querySelectorAll('[data-bag-action="increase"]')].forEach(
+      (btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this._handleIncreaseQuantity(+btn.dataset.productId);
+        });
+      }
+    );
+
+    [...document.querySelectorAll('[data-bag-action="decrease"]')].forEach(
+      (btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this._handleDecreaseQuantity(+btn.dataset.productId);
+        });
+      }
+    );
 
     if (prepearedItemsList.length) {
       this._desktopCartBtnElement.dataset.counterVisibility = 'shown';
