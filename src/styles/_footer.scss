@@ -155,7 +155,7 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: $bp-lg) {
   .footer {
     &__info,
     &__subscribe {
@@ -165,7 +165,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: $bp-mobile) {
   .footer {
     &__container {
       border-top: none;

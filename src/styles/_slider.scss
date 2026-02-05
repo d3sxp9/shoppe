@@ -84,7 +84,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: $bp-mobile) {
   .slider {
     &__items {
       height: 354px;

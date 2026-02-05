@@ -129,7 +129,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: $bp-tablet) {
   .header {
     &__menu,
     &__divider,
@@ -143,7 +143,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: $bp-mobile) {
   .header {
     &__container {
       border-bottom: none;

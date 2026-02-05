@@ -25,7 +25,7 @@
   font-size: 33px;
   font-weight: $fw-medium;
 
-  @media (max-width: 576px) {
+  @media (max-width: $bp-mobile) {
     font-size: 20px;
     line-height: 26px;
     font-weight: $fw-regular;
@@ -37,7 +37,7 @@
   font-weight: $fw-regular;
   line-height: 35px;
 
-  @media (max-width: 576px) {
+  @media (max-width: $bp-mobile) {
     font-size: 16px;
     line-height: 27px;
   }
@@ -48,7 +48,7 @@
   font-weight: $fw-regular;
   line-height: 26px;
 
-  @media (max-width: 576px) {
+  @media (max-width: $bp-mobile) {
     font-size: 14px;
     line-height: normal;
   }

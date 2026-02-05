@@ -70,7 +70,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: $bp-mobile) {
   .product-card {
     &__cover {
       margin-bottom: 6px;

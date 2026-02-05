@@ -32,7 +32,7 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: $bp-lg) {
   .latest {
     &__items {
       column-gap: 16px;
@@ -41,7 +41,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: $bp-tablet) {
   .latest {
     &__items {
       grid-template-columns: repeat(2, 1fr);
@@ -51,7 +51,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: $bp-mobile) {
   .latest {
     &__container {
       padding-top: 21px;

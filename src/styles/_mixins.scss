@@ -20,10 +20,6 @@
   }
 }
 
-@mixin third-link {
-
-}
-
 @mixin delails-link {
   font-weight: $fw-bold;
   color: $clr-accent;
@@ -35,10 +31,6 @@
   }
 }
 
-@mixin primary-icon-link {
-  
-}
-
 @mixin external-icon-link {
   color: $clr-dark-gray;
   transition: color .2s ease-in-out;
@@ -46,14 +38,6 @@
   &:hover {
     color: $clr-black;
   }
-}
-
-@mixin btn-md-transparent {
-
-}
-
-@mixin btn-md-filled {
-
 }
 
 @mixin btn-lg-transparent {
@@ -71,7 +55,7 @@
     color: $clr-black;
   }
 
-  @media (max-width: 576px) {
+  @media (max-width: $bp-mobile) {
     font-weight: $fw-regular;
     font-size: 12px;
     line-height: 167%;
