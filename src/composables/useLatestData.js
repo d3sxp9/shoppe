@@ -2,8 +2,8 @@ import { ref, onMounted } from "vue";
 import { getCatalog } from "../services/api";
 
 export function useLatestData() {
-  let productsData = ref(null);
-  let isProductsLoading = ref(false);
+  const productsData = ref(null);
+  const isProductsLoading = ref(false);
 
   onMounted(async () => {
     isProductsLoading.value = true;

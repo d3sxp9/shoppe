@@ -7,11 +7,11 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomePage },
     {
-      path: '/catalog',
+      path: '/products',
       component: () => import('./pages/CatalogPage.vue'),
     },
     {
-      path: '/product',
+      path: '/products/:id',
       component: () => import('./pages/ProductPage.vue'),
     },
   ],

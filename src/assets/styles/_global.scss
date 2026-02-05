@@ -6,12 +6,14 @@ a {
 
 button,
 input,
-select {
+select,
+textarea {
   all: unset;
 }
 
-input[type='text'],
-input[type='email'] {
+input[type='text']:not(:disabled),
+input[type='email']:not(:disabled),
+textarea {
   cursor: text;
 }
 

@@ -2,13 +2,13 @@
   <div class="product-card">
     <div
       class="product-card__cover"
-      :style="{ 'background-image': 'url(' + productImage + ')' }"
+      :style="{ 'background-image': 'url(' + product.image + ')' }"
     >
-      <div class="product-card__badge" v-if="productQuantity === 0">
+      <div class="product-card__badge" v-if="product.itemsInStock === 0">
         Sold Out
       </div>
-      <div class="product-card__badge" v-else-if="productDiscount > 0">
-        - {{ productDiscount }} &percnt;
+      <div class="product-card__badge" v-else-if="product.discountPercent > 0">
+        - {{ product.discountPercent }} &percnt;
       </div>
       <div class="product-card__actions">
         <button class="product-card__action">
@@ -16,39 +16,31 @@
             <use xlink:href="@/assets/icons/primary-icons.svg#cart" />
           </svg>
         </button>
-        <button class="product-card__action" data-product-action>
+        <button class="product-card__action" @click="emit('get-details')">
           <svg width="32" height="18">
             <use xlink:href="@/assets/icons/primary-icons.svg#eye" />
           </svg>
         </button>
-        <button class="product-card__action" data-product-action>
+        <button class="product-card__action">
           <svg width="25" height="23">
             <use xlink:href="@/assets/icons/primary-icons.svg#like" />
           </svg>
         </button>
       </div>
     </div>
-    <a href="#" class="product-card__title">{{ productTitle }}</a>
+    <a href="#" class="product-card__title">{{ product.title }}</a>
     <span class="product-card__price">
-      &dollar; {{ productPrice.toFixed(2).split('.').join(',') }}
+      &dollar; {{ product.price.toFixed(2).split('.').join(',') }}
     </span>
   </div>
 </template>
 
 <script setup>
-const {
-  productImage,
-  productTitle,
-  productPrice,
-  productDiscount,
-  productQuantity,
-} = defineProps({
-  productImage: String,
-  productTitle: String,
-  productPrice: Number,
-  productDiscount: Number,
-  productQuantity: Number,
+const { product } = defineProps({
+  product: Object,
 });
+
+const emit = defineEmits(['get-details']);
 </script>
 
 <style lang="scss">

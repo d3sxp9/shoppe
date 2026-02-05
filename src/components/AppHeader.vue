@@ -7,7 +7,7 @@
       <nav class="header__menu">
         <ul class="header__menu-list">
           <li class="header__menu-item">
-            <RouterLink class="header__menu-link" to="/catalog"
+            <RouterLink class="header__menu-link" to="/products"
               >Shop</RouterLink
             >
           </li>

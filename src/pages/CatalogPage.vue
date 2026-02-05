@@ -14,16 +14,13 @@
           <div class="catalog__items">
             <AppProductCard
               v-for="catalogItem in catalogData"
-              :key="catalogItem.id"
-              :product-image="catalogItem.image"
-              :product-title="catalogItem.title"
-              :product-price="catalogItem.price"
-              :product-discount="catalogItem.discountPercent"
-              :product-quantity="catalogItem.itemsInStock"
+              :key="catalogItem.documentId"
+              :product="catalogItem"
+              @get-details="handleGetDetails(catalogItem.documentId)"
             />
           </div>
           <AppCatalogPagination
-            v-if="paginationData.pageCount > 1"
+            v-if="!isCatalogLoading && paginationData.pageCount > 1"
             :cur-page="paginationData.page"
             :page-count="paginationData.pageCount"
             @page-change="goToPage"
@@ -35,6 +32,7 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router';
 import AppProductCard from '../components/AppProductCard.vue';
 import AppCatalogFilters from '../components/AppCatalogFilters.vue';
 import AppCatalogPagination from '../components/AppCatalogPagination.vue';
@@ -43,6 +41,11 @@ import { useCatalogPagination } from '../composables/useCatalogPagination';
 
 const { catalogData, paginationData, isCatalogLoading } = useCatalogData();
 const { goToPage } = useCatalogPagination();
+const router = useRouter();
+
+function handleGetDetails(documentId) {
+  router.push(`/products/${documentId}`);
+}
 </script>
 
 <style lang="scss">

@@ -7,17 +7,14 @@
     <div class="latest__container container">
       <div class="latest__header">
         <h2 class="latest__title">Shop The Latest</h2>
-        <RouterLink to="/catalog" class="latest__link">View All</RouterLink>
+        <RouterLink to="/products" class="latest__link">View All</RouterLink>
       </div>
-      <div class="latest__items" v-if="!isProductsLoading">
+      <div class="latest__items" v-if="!isProductsLoading && productsData !== null">
         <AppProductCard
           v-for="product in productsData"
-          :key="product.id"
-          :product-image="product.image"
-          :product-title="product.title"
-          :product-price="product.price"
-          :product-discount="product.discountPercent"
-          :product-quantity="product.itemsInStock"
+          :key="product.documentId"
+          :product="product"
+          @get-details="handleGetDetails(product.documentId)"
         />
       </div>
     </div>
@@ -25,6 +22,7 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router';
 import AppSlider from '../components/AppSlider.vue';
 import AppProductCard from '../components/AppProductCard.vue';
 import { useSlidesData } from '../composables/useSlidesData';
@@ -32,6 +30,12 @@ import { useLatestData } from '../composables/useLatestData';
 
 const { slidesData, isSlidesLoading } = useSlidesData();
 const { productsData, isProductsLoading } = useLatestData();
+
+const router = useRouter();
+
+function handleGetDetails(documentId) {
+  router.push(`/products/${documentId}`);
+}
 </script>
 
 <style lang="scss">
