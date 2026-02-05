@@ -53,11 +53,15 @@
       </div>
     </div>
     <RouterLink
-      :to="disabled ? null : `/products/${product.documentId}`"
+      v-if="!disabled"
+      :to="`/products/${product.documentId}`"
       class="product-card__title"
     >
       {{ product.title }}
     </RouterLink>
+    <span v-else class="product-card__title">
+      {{ product.title }}
+    </span>
     <div class="product-card__price">
       <span
         class="product-card__price-primary"

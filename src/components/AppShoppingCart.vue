@@ -2,7 +2,7 @@
   <div class="shopping-cart">
     <div class="shopping-cart__overlay" @click.stop="emit('closeCart')"></div>
     <div class="shopping-cart__wrapper">
-      <button class="shopping-cart__close">
+      <button class="shopping-cart__close" @click="emit('closeCart')">
         <svg
           width="10"
           height="16"

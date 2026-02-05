@@ -16,10 +16,7 @@
       <div class="header__divider"></div>
       <ul class="header__actions-list">
         <li class="header__actions-item">
-          <button
-            class="header__actions-link"
-            @click="emit('openCart')"  
-          >
+          <button class="header__actions-link" @click="emit('openCart')">
             <svg width="21" height="21">
               <use xlink:href="@/assets/icons/primary-icons.svg#cart" />
             </svg>
@@ -39,37 +36,53 @@
           </button>
         </li>
         <li class="header__actions-item">
-          <button class="header__actions-link">
-            <svg width="22" height="17">
+          <button
+            class="header__actions-link"
+            @click="isMobileMenuOpen = !isMobileMenuOpen"
+          >
+            <svg v-if="!isMobileMenuOpen" width="22" height="17">
               <use xlink:href="@/assets/icons/primary-icons.svg#burger" />
+            </svg>
+            <svg v-if="isMobileMenuOpen" width="22" height="18">
+              <use xlink:href="@/assets/icons/primary-icons.svg#cross" />
             </svg>
           </button>
         </li>
       </ul>
       <AppNotification
-        v-if="windowWidth > 576 && notificationStore.notification"  
+        v-if="windowWidth > 576 && notificationStore.notification"
         :notification-data="notificationStore.notification"
         class-name="header__notification"
       />
     </div>
+    <AppMobileMenu
+      class-name="header__mobile-menu"
+      v-if="windowWidth <= 576 && isMobileMenuOpen"
+      @close-menu="isMobileMenuOpen = false"
+    />
   </header>
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { useCartStore } from '@/state/useCartStore';
 import { useWindowSize } from '@/composables/useWindowSize';
 import AppNotification from '@/components/AppNotification.vue';
 import { useNotificationStore } from '@/state/useNotificationStore';
+import AppMobileMenu from '@/components/AppMobileMenu.vue';
 
 const cartStore = useCartStore();
 const { windowWidth } = useWindowSize();
 const notificationStore = useNotificationStore();
+const isMobileMenuOpen = ref(false);
 
 const emit = defineEmits(['openCart']);
 </script>
 
 <style lang="scss">
 .header {
+  position: relative;
+
   &__container {
     padding-top: 64px;
     padding-bottom: 16px;
@@ -162,6 +175,15 @@ const emit = defineEmits(['openCart']);
   &__notification {
     position: absolute;
     top: 100%;
+  }
+
+  &__mobile-menu {
+    position: absolute;
+    z-index: 40;
+    top: 100%;
+    right: -16px;
+    height: calc(100dvh - 100%);
+    width: 100dvw;
   }
 }
 

@@ -2,14 +2,18 @@
   <main class="catalog">
     <div class="catalog__container container">
       <h2 class="catalog__title">Shop The Latest</h2>
-      <button class="catalog__toggler">
+      <button class="catalog__toggler" @click="isFiltersOpen = !isFiltersOpen">
         <svg width="14" height="14">
           <use xlink:href="@/assets/icons/primary-icons.svg#filters" />
         </svg>
         Filters
       </button>
       <div class="catalog__wrapper">
-        <AppCatalogFilters />
+        <AppCatalogFilters
+          v-show="isFiltersOpen || windowWidth > 1024"
+          class-name="catalog__filters"
+          @close-filters="isFiltersOpen = false"
+        />
         <section class="catalog__content">
           <div class="catalog__loader" v-if="!catalogData && isCatalogLoading">
             <LoaderUi />
@@ -38,15 +42,20 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import AppProductCard from '@/components/AppProductCard.vue';
 import AppCatalogFilters from '@/components/AppCatalogFilters.vue';
 import AppCatalogPagination from '@/components/AppCatalogPagination.vue';
 import { useCatalogData } from '@/composables/useCatalogData';
 import { useCatalogPagination } from '@/composables/useCatalogPagination';
 import LoaderUi from '@/ui/LoaderUi.vue';
+import { useWindowSize } from '@/composables/useWindowSize';
 
 const { catalogData, paginationData, isCatalogLoading } = useCatalogData();
 const { currentPage, goToPage } = useCatalogPagination();
+const { windowWidth } = useWindowSize();
+
+const isFiltersOpen = ref(false);
 </script>
 
 <style lang="scss">
@@ -82,6 +91,11 @@ const { currentPage, goToPage } = useCatalogPagination();
     display: flex;
   }
 
+  &__filters {
+    flex: 0 0 auto;
+    margin-right: 36px;
+  }
+
   &__content {
     flex: 1 1 auto;
   }
@@ -103,12 +117,22 @@ const { currentPage, goToPage } = useCatalogPagination();
 
 @media (max-width: $bp-lg) {
   .catalog {
+    &__container {
+      position: relative;
+    }
+
     &__toggler {
       display: flex;
     }
 
     &__filters {
-      display: none;
+      box-sizing: border-box;
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding-top: 16px;
     }
   }
 }
@@ -138,6 +162,17 @@ const { currentPage, goToPage } = useCatalogPagination();
         width: 14px;
         height: 14px;
       }
+    }
+
+    &__filters {
+      z-index: 20;
+      background-color: $clr-white;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: -16px;
+      height: 100%;
+      width: calc(100% + 32px);
     }
 
     &__items {

@@ -19,7 +19,7 @@
           &dollar; {{ slide.product.price.toFixed(2).split('.').join(',') }}
         </span>
         <ButtonUi
-          size="lg"
+          :size="windowWidth > 576 ? 'lg' : 'sm'"
           white
           @click="router.push(`/products/${slide.product.documentId}`)"
         >
@@ -38,11 +38,14 @@ import { Manipulation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import ButtonUi from '@/ui/ButtonUi.vue';
+import { useWindowSize } from '@/composables/useWindowSize';
 
 const { slidesData, isSlidesLoading } = defineProps({
   slidesData: Array,
   isSlidesLoading: Boolean,
 })
+
+const { windowWidth } = useWindowSize();
 
 const paginationConfig = {
   el: '.slider__control',
@@ -147,6 +150,7 @@ const router = useRouter();
   }
 
   .slider {
+    margin-top: 0;
     border-radius: 8px;
     overflow: hidden;
 

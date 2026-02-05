@@ -6,6 +6,7 @@
     <RouterView />
   </div>
   <AppFooter />
+
   <Teleport to="body">
     <AppShoppingCart
       v-if="isCartOpen"
@@ -19,7 +20,7 @@ import { ref } from 'vue';
 import { RouterView } from 'vue-router';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
-import AppShoppingCart from './components/AppShoppingCart.vue';
+import AppShoppingCart from '@/components/AppShoppingCart.vue';
 
 const isCartOpen = ref(false);
 </script>
