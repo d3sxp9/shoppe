@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <link rel="stylesheet" href="./src/styles/style.css" /> -->
     <link rel="stylesheet" href="./src/styles/style.scss" />
     <title>Shoppe</title>
   </head>
@@ -11,7 +10,7 @@
     <div id="app">
       <header class="header">
         <div class="header__container container">
-          <a href="#" class="header__logo">
+          <a href="./index.html" class="header__logo">
             <img src="./src/images/header-logo.webp" alt="logotype" />
           </a>
           <nav class="header__menu">
@@ -39,10 +38,15 @@
               </button>
             </li>
             <li class="header__actions-item">
-              <button class="header__actions-link" id="cart-desktop">
+              <button
+                class="header__actions-link"
+                data-counter-visibility="hided"
+                id="cart-desktop"
+              >
                 <svg width="21" height="21">
                   <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
                 </svg>
+                <span class="header__actions-counter"></span>
               </button>
             </li>
             <li class="header__actions-item">
@@ -55,11 +59,15 @@
           </ul>
           <ul class="header__mobile-actions">
             <li class="header__mobile-action">
-              <button class="header__mobile-link" id="cart-mobile">
+              <button
+                class="header__mobile-link"
+                data-counter-visibility="hided"
+                id="cart-mobile"
+              >
                 <svg width="21" height="21">
                   <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
                 </svg>
-                <span class="header__mobile-counter">1</span>
+                <span class="header__mobile-counter"></span>
               </button>
             </li>
             <li class="header__mobile-action">
@@ -202,166 +210,13 @@
             </svg>
           </button>
           <div class="shopping-bag__title">Shopping bag</div>
-          <span class="shopping-bag__total-qty"> 5 items </span>
-          <div class="shopping-bag__items">
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/lira-earrings.webp"
-                alt="lira earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Lira Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/ollie-earrings.webp"
-                alt="ollie earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Ollie Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/kaede-hair-pin.webp"
-                alt="kaede hair pin picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Lira Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/ollie-earrings.webp"
-                alt="ollie earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Ollie Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/lira-earrings.webp"
-                alt="lira earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Lira Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/lira-earrings.webp"
-                alt="lira earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Lira Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/lira-earrings.webp"
-                alt="lira earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Lira Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-            <div class="shopping-bag__item">
-              <button class="shopping-bag__item-remove">&times;</button>
-              <img
-                class="shopping-bag__item-image"
-                src="./src/images/lira-earrings.webp"
-                alt="lira earrings picture"
-              />
-              <div class="shopping-bag__item-info">
-                <div class="shopping-bag__item-title">Lira Earrings</div>
-                <div class="shopping-bag__item-properties">Black / Medium</div>
-                <div class="shopping-bag__item-price">&dollar; 20,00</div>
-                <div class="shopping-bag__item-qty">
-                  <label for="shopping-bag-qty-input">QTY:</label>
-                  <button>-</button>
-                  <input type="text" id="shopping-bag-qty-input" value="1" />
-                  <button>+</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <span class="shopping-bag__total-qty"></span>
+          <div class="shopping-bag__items"></div>
         </div>
         <div class="shopping-bag__footer">
           <div class="shopping-bag__footer-info">
-            <span class="shopping-bag__footer-qty">Subtotal (5 items)</span>
-            <span class="shopping-bag__footer-price">&dollar; 100,00</span>
+            <span class="shopping-bag__footer-qty"></span>
+            <span class="shopping-bag__footer-price"></span>
           </div>
           <div class="shopping-bag__footer-action">
             <button>View Cart</button>
@@ -369,6 +224,6 @@
         </div>
       </div>
     </div>
-    <script type="module" src="./src/scripts/app.js"></script>
+    <script type="module" src="./src/scripts/home.js"></script>
   </body>
 </html>

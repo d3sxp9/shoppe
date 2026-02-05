@@ -93,7 +93,9 @@
 
     &-title {
       @include body-md;
-      line-height: 157%;
+      line-height: normal;
+      max-width: 120px;
+      margin-bottom: 5px;
     }
 
     &-properties {

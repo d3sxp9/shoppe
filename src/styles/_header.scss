@@ -56,6 +56,38 @@
   }
 
   &__actions {
+    &-link {
+      position: relative;
+
+      &[data-counter-visibility="hided"] {
+        .header__actions-counter {
+          display: none;
+        }
+      }
+      
+      &[data-counter-visibility="shown"] {
+        .header__actions-counter {
+          display: flex;
+        }
+      }
+    }
+
+    &-counter {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      border: 1px solid black;
+      height: 11px;
+      width: 11px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 7px;
+      color: black;
+      font-weight: $fw-bold;
+      background-color: white;
+    }
+
     &-list {
       display: flex;
       align-items: center;
@@ -83,6 +115,18 @@
 
     &-link {
       position: relative;
+
+      &[data-counter-visibility="hided"] {
+        .header__mobile-counter {
+          display: none;
+        }
+      }
+      
+      &[data-counter-visibility="shown"] {
+        .header__mobile-counter {
+          display: flex;
+        }
+      }
     }
 
     &-counter {
@@ -92,7 +136,6 @@
       border: 1px solid black;
       height: 11px;
       width: 11px;
-      display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
