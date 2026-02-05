@@ -1,6 +1,6 @@
 <template>
   <aside :class="filtersClasses">
-    <form class="filters__form">
+    <form class="filters__form" @submit.prevent>
       <label class="filters__search">
         <input
           type="text"
@@ -118,9 +118,12 @@ function handleFilterChange<K extends keyof FiltersObject>(
   });
 }
 
-const debouncedHandleFilterChange = debounce((value, field) => {
-  handleFilterChange(value, field);
-}, 1000);
+const debouncedHandleFilterChange = debounce(
+  (value: string | boolean, field: keyof FiltersObject) => {
+    handleFilterChange(value, field);
+  },
+  1000,
+);
 
 function handleResetFilters(): void {
   emit('update:modelValue', {
