@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/styles/style.css" />
+    <!-- <link rel="stylesheet" href="./src/styles/style.css" /> -->
+    <link rel="stylesheet" href="./src/styles/style.scss" />
     <title>Shoppe</title>
   </head>
   <body>
@@ -29,49 +30,55 @@
           <div class="header__divider"></div>
           <ul class="header__actions-list">
             <li class="header__actions-item">
-              <a href="#" class="header__actions-link">
+              <button class="header__actions-link">
                 <svg width="21" height="21">
-                  <use xlink:href="./src/images/icons/primary-icons.svg#search" />
+                  <use
+                    xlink:href="./src/images/icons/primary-icons.svg#search"
+                  />
                 </svg>
-              </a>
+              </button>
             </li>
             <li class="header__actions-item">
-              <a href="#" class="header__actions-link">
+              <button class="header__actions-link" id="cart-desktop">
                 <svg width="21" height="21">
                   <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
                 </svg>
-              </a>
+              </button>
             </li>
             <li class="header__actions-item">
-              <a href="#" class="header__actions-link">
+              <button class="header__actions-link">
                 <svg width="22" height="22">
                   <use xlink:href="./src/images/icons/primary-icons.svg#user" />
                 </svg>
-              </a>
+              </button>
             </li>
           </ul>
           <ul class="header__mobile-actions">
             <li class="header__mobile-action">
-              <a href="#" class="header__mobile-link">
+              <button class="header__mobile-link" id="cart-mobile">
                 <svg width="21" height="21">
                   <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
                 </svg>
                 <span class="header__mobile-counter">1</span>
-              </a>
+              </button>
             </li>
             <li class="header__mobile-action">
-              <a href="#" class="header__mobile-link">
+              <button class="header__mobile-link">
                 <svg width="22" height="17">
-                  <use xlink:href="./src/images/icons/primary-icons.svg#burger" />
+                  <use
+                    xlink:href="./src/images/icons/primary-icons.svg#burger"
+                  />
                 </svg>
-              </a>
+              </button>
             </li>
           </ul>
           <form class="header__search">
             <label class="header__search-wrapper">
               <button>
                 <svg width="14" height="14">
-                  <use xlink:href="./src/images/icons/primary-icons.svg#search" />
+                  <use
+                    xlink:href="./src/images/icons/primary-icons.svg#search"
+                  />
                 </svg>
               </button>
               <input type="text" placeholder="Search" />
@@ -92,176 +99,7 @@
               <h2 class="latest__title">Shop The Latest</h2>
               <a href="/catalog.html" class="latest__link">View All</a>
             </div>
-            <div class="latest__items">
-              <div class="latest__item product-card">
-                <div
-                  class="product-card__cover"
-                  style="
-                    background-image: url(./src/images/lira-earrings-img.webp);
-                  "
-                >
-                  <div class="product-card__actions">
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="25">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="32" height="18">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="23">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#like" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="#" class="product-card__title">Lira Earrings</a>
-                <span class="product-card__price">&dollar; 20,00</span>
-              </div>
-              <div class="latest__item product-card">
-                <div
-                  class="product-card__cover"
-                  style="
-                    background-image: url(./src/images/hal-earrings-img.webp);
-                  "
-                >
-                  <div class="product-card__actions">
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="25">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="32" height="18">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="23">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#like" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="#" class="product-card__title">Hal Earrings</a>
-                <span class="product-card__price">&dollar; 25,00</span>
-              </div>
-              <div class="latest__item product-card">
-                <div
-                  class="product-card__cover"
-                  style="
-                    background-image: url(./src/images/kaede-hair-pin-set-of-3-img.webp);
-                  "
-                >
-                  <div class="product-card__actions">
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="25">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="32" height="18">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="23">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#like" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="#" class="product-card__title">Kaede Hair Pin Set of 3</a>
-                <span class="product-card__price">&dollar; 30,00</span>
-              </div>
-              <div class="latest__item product-card">
-                <div
-                  class="product-card__cover"
-                  style="
-                    background-image: url(./src/images/hair-pin-set-of-3-img.webp);
-                  "
-                >
-                  <div class="product-card__actions">
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="25">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="32" height="18">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="23">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#like" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="#" class="product-card__title">Hair Pin Set of 3</a>
-                <span class="product-card__price">&dollar; 30,00</span>
-              </div>
-              <div class="latest__item product-card">
-                <div
-                  class="product-card__cover"
-                  style="
-                    background-image: url(./src/images/plaine-necklace-img.webp);
-                  "
-                >
-                  <div class="product-card__actions">
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="25">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="32" height="18">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="23">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#like" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="#" class="product-card__title">Plaine Necklace</a>
-                <span class="product-card__price">&dollar; 19,00</span>
-              </div>
-              <div class="latest__item product-card">
-                <div
-                  class="product-card__cover"
-                  style="
-                    background-image: url(./src/images/yuki-hair-pin-set-of-3-img.webp);
-                  "
-                >
-                  <div class="product-card__actions">
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="25">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="32" height="18">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
-                      </svg>
-                    </a>
-                    <a href="" class="product-card__action">
-                      <svg width="25" height="23">
-                        <use xlink:href="./src/images/icons/primary-icons.svg#like" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="#" class="product-card__title">Yuki Hair Pin Set of 3</a>
-                <span class="product-card__price">&dollar; 29,00</span>
-              </div>
-            </div>
+            <div class="latest__items"></div>
           </div>
         </section>
       </main>
@@ -296,7 +134,7 @@
               </button>
             </label>
             <label class="footer__subscribe-agreement">
-              <input type="checkbox"/>
+              <input type="checkbox" />
               <span>i agree to the website's terms and conditions</span>
             </label>
           </form>
@@ -311,36 +149,226 @@
             <li class="footer__social-item">
               <a class="footer__social-link" href="#">
                 <svg class="footer__social-icon" width="19" height="18">
-                  <use xlink:href="./src/images/icons/social-icons.svg#linkedin" />
+                  <use
+                    xlink:href="./src/images/icons/social-icons.svg#linkedin"
+                  />
                 </svg>
               </a>
             </li>
             <li class="footer__social-item">
               <a class="footer__social-link" href="#">
                 <svg class="footer__social-icon" width="10" height="18">
-                  <use xlink:href="./src/images/icons/social-icons.svg#facebook" />
+                  <use
+                    xlink:href="./src/images/icons/social-icons.svg#facebook"
+                  />
                 </svg>
               </a>
             </li>
             <li class="footer__social-item">
               <a class="footer__social-link" href="#">
                 <svg class="footer__social-icon" width="18" height="18">
-                  <use xlink:href="./src/images/icons/social-icons.svg#instagram" />
+                  <use
+                    xlink:href="./src/images/icons/social-icons.svg#instagram"
+                  />
                 </svg>
               </a>
             </li>
             <li class="footer__social-item">
               <a class="footer__social-link" href="#">
                 <svg class="footer__social-icon" width="20" height="17">
-                  <use xlink:href="./src/images/icons/social-icons.svg#twitter" />
+                  <use
+                    xlink:href="./src/images/icons/social-icons.svg#twitter"
+                  />
                 </svg>
               </a>
             </li>
           </ul>
         </div>
       </footer>
+      <div class="shopping-bag" data-state="close">
+        <div class="shopping-bag__wrapper">
+          <button class="shopping-bag__close" id="shopping-bag-close">
+            <svg
+              width="10"
+              height="16"
+              viewBox="0 0 10 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8.93468 14.463C9.01039 14.5381 9.05298 14.6403 9.05298 14.747C9.05298 14.8536 9.01039 14.9558 8.93468 15.0309L8.08681 15.8788C8.01423 15.9561 7.9129 16 7.80685 16C7.7008 16 7.59947 15.9561 7.52689 15.8788L0.176008 8.52792C0.0634705 8.41552 0.000175199 8.26303 3.50226e-05 8.10398L3.50407e-05 7.89602C0.000175245 7.73696 0.0634706 7.58448 0.176008 7.47208L7.52689 0.121197C7.59947 0.043866 7.7008 -1.18212e-07 7.80685 -1.0894e-07C7.9129 -9.96687e-08 8.01423 0.0438661 8.08681 0.121197L8.93468 0.969068C9.01039 1.04416 9.05298 1.14639 9.05298 1.25303C9.05298 1.35966 9.01039 1.46189 8.93468 1.53698L2.47166 8L8.93468 14.463Z"
+                fill="black"
+              />
+            </svg>
+          </button>
+          <div class="shopping-bag__title">Shopping bag</div>
+          <span class="shopping-bag__total-qty"> 5 items </span>
+          <div class="shopping-bag__items">
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/lira-earrings.webp"
+                alt="lira earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Lira Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/ollie-earrings.webp"
+                alt="ollie earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Ollie Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/kaede-hair-pin.webp"
+                alt="kaede hair pin picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Lira Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/ollie-earrings.webp"
+                alt="ollie earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Ollie Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/lira-earrings.webp"
+                alt="lira earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Lira Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/lira-earrings.webp"
+                alt="lira earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Lira Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/lira-earrings.webp"
+                alt="lira earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Lira Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="shopping-bag__item">
+              <button class="shopping-bag__item-remove">&times;</button>
+              <img
+                class="shopping-bag__item-image"
+                src="./src/images/lira-earrings.webp"
+                alt="lira earrings picture"
+              />
+              <div class="shopping-bag__item-info">
+                <div class="shopping-bag__item-title">Lira Earrings</div>
+                <div class="shopping-bag__item-properties">Black / Medium</div>
+                <div class="shopping-bag__item-price">&dollar; 20,00</div>
+                <div class="shopping-bag__item-qty">
+                  <label for="shopping-bag-qty-input">QTY:</label>
+                  <button>-</button>
+                  <input type="text" id="shopping-bag-qty-input" value="1" />
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shopping-bag__footer">
+          <div class="shopping-bag__footer-info">
+            <span class="shopping-bag__footer-qty">Subtotal (5 items)</span>
+            <span class="shopping-bag__footer-price">&dollar; 100,00</span>
+          </div>
+          <div class="shopping-bag__footer-action">
+            <button>View Cart</button>
+          </div>
+        </div>
+      </div>
     </div>
-
     <script type="module" src="./src/scripts/app.js"></script>
   </body>
 </html>

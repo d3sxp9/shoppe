@@ -1,5 +1,5 @@
-@use "variables" as *;
-@use "typography" as *;
+@use 'variables' as *;
+@use 'typography' as *;
 
 @mixin primary-link {
   font-weight: $fw-medium;
@@ -13,7 +13,7 @@
   font-size: 16px;
   text-transform: uppercase;
   color: $clr-dark-gray;
-  transition: color .2s ease-in-out;
+  transition: color 0.2s ease-in-out;
 
   &:hover {
     color: $clr-black;
@@ -24,7 +24,7 @@
   font-weight: $fw-bold;
   color: $clr-accent;
   font-size: 20px;
-  transition: color .2s ease-in-out;
+  transition: color 0.2s ease-in-out;
 
   &:hover {
     color: $clr-black;
@@ -33,26 +33,30 @@
 
 @mixin external-icon-link {
   color: $clr-dark-gray;
-  transition: color .2s ease-in-out;
+  transition: color 0.2s ease-in-out;
 
   &:hover {
     color: $clr-black;
   }
 }
 
-@mixin btn-lg-transparent {
-  border: 2px solid $clr-white;
+@mixin btn-lg-transparent(
+  $base-color: $clr-white,
+  $inverted-color: $clr-black
+) {
+  border: 2px solid $base-color;
   border-radius: 6px;
   padding: 13px 29px;
   background-color: transparent;
   font-weight: $fw-bold;
   font-size: 21px;
-  color: $clr-white;
-  transition: all .2s ease-in-out;
+  color: $base-color;
+  transition: all 0.2s ease-in-out;
+  text-align: center;
 
   &:hover {
-    background-color: $clr-white;
-    color: $clr-black;
+    background-color: $base-color;
+    color: $inverted-color;
   }
 
   @media (max-width: $bp-mobile) {
