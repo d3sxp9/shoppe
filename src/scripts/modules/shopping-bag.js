@@ -37,7 +37,9 @@ export class ShoppingBag {
       ...document.querySelectorAll('[data-action-type="add-to-cart"]'),
     ];
 
-    localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify([]));
+    if (!localStorage.getItem(this._LOCAL_STORAGE_KEY)) {
+      localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify([]));
+    }
 
     [this._desktopCartBtnElement, this._mobileCartBtnElement].forEach(
       (item) => {
@@ -84,7 +86,7 @@ export class ShoppingBag {
     const currentState = JSON.parse(
       localStorage.getItem(this._LOCAL_STORAGE_KEY)
     );
-    const product = { id: +productId, qty: 1 };
+    const product = { id: +productId, quantity: 1 };
     if (currentState.find((item) => item.id === product.id)) return;
     const newState = [...currentState, product];
     localStorage.setItem(this._LOCAL_STORAGE_KEY, JSON.stringify(newState));
@@ -111,7 +113,7 @@ export class ShoppingBag {
       if (item.id === +productId) {
         return {
           ...item,
-          qty: item.qty + 1
+          quantity: item.quantity + 1
         }
       } else {
         return item;
@@ -129,10 +131,10 @@ export class ShoppingBag {
     );
 
     const newState = currentState.map(item => {
-      if (item.id === +productId && item.qty > 1) {
+      if (item.id === +productId && item.quantity > 1) {
         return {
           ...item,
-          qty: item.qty - 1
+          quantity: item.quantity - 1
         }
       } else {
         return item;
@@ -182,7 +184,7 @@ export class ShoppingBag {
       );
       const { image, title, id, price, color, material } = findedItem;
 
-      return { image, title, id, price, color, material, quantity: item.qty };
+      return { image, title, id, price, color, material, quantity: item.quantity };
     });
 
     this._shoppingBagItemsContainer.innerHTML =

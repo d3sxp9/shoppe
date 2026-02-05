@@ -1,10 +1,13 @@
 import Swiper from 'swiper';
 import 'swiper/css';
-import { Manipulation, Pagination } from 'swiper/modules';
+import { Autoplay, Manipulation, Pagination } from 'swiper/modules';
 
 export class Slider {
   _baseConfig = {
     loop: true,
+    autoplay: {
+      delay: 5000,
+    },
     pagination: {
       el: '.slider__control',
       bulletClass: 'slider__controller',
@@ -24,7 +27,7 @@ export class Slider {
 
     new Swiper('.swiper', {
       ...this._baseConfig,
-      modules: [Pagination, Manipulation],
+      modules: [Pagination, Manipulation, Autoplay],
     }).appendSlide(
       result.data.map((product) =>
         this._generateSlide({

@@ -32,17 +32,17 @@ export class Products {
           <div class="product-card__actions">
             <button class="product-card__action" data-action-type="add-to-cart" data-product-id="${id}">
               <svg width="25" height="25">
-                <use xlink:href="./src/images/icons/primary-icons.svg#cart" />
+                <use xlink:href="./images/icons/primary-icons.svg#cart" />
               </svg>
             </button>
             <button class="product-card__action" data-product-action>
               <svg width="32" height="18">
-                <use xlink:href="./src/images/icons/primary-icons.svg#eye" />
+                <use xlink:href="./images/icons/primary-icons.svg#eye" />
               </svg>
             </button>
             <button class="product-card__action" data-product-action>
               <svg width="25" height="23">
-                <use xlink:href="./src/images/icons/primary-icons.svg#like" />
+                <use xlink:href="./images/icons/primary-icons.svg#like" />
               </svg>
             </button>
           </div>

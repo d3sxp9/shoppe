@@ -65,7 +65,7 @@
       padding: 15px 12px 16px;
       border: 1px solid $clr-gray;
       border-radius: 4px;
-      background-image: url(../icons/chevron-down.svg);
+      background-image: url(../images/icons/chevron-down.svg);
       background-repeat: no-repeat;
       background-position: right 12px center;
       background-size: 14px;
@@ -155,13 +155,13 @@
         margin-right: 11px;
       }
 
-      &--text {
-        width: 98px;
-      }
-
-      &--disabled {
+      &:disabled {
         opacity: .4;
         cursor: not-allowed;
+      }
+
+      &--text {
+        width: 98px;
       }
 
       &--active {
