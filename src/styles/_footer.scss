@@ -1,0 +1,260 @@
+@use 'variables' as *;
+@use 'typography' as *;
+@use 'mixins' as *;
+
+.footer {
+  &__container {
+    padding-top: 55px;
+    padding-bottom: 90px;
+    border-top: 1px solid $clr-gray;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(2, auto);
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 50px;
+  }
+
+  &__info {
+    &-items {
+      display: flex;
+      align-items: center;
+    }
+
+    &-item {
+      &:not(:last-child) {
+        margin-right: 41px;
+      }
+    }
+
+    &-link {
+      @include seconady-link;
+    }
+  }
+
+  &__subscribe {
+    width: 396px;
+
+    &-wrapper {
+      padding-bottom: 13px;
+      border-bottom: 1px solid $clr-black;
+      display: flex;
+    }
+
+    &-input {
+      flex: 1 1 auto;
+
+      &::placeholder {
+        @include heading-5;
+        color: $clr-dark-gray;
+      }
+    }
+
+    &-action {
+      flex: 0 0 auto;
+
+      &:hover {
+        .footer__subscribe-icon {
+          color: $clr-black;
+        }
+      }
+    }
+
+    &-icon {
+      color: $clr-dark-gray;
+      transition: color 0.2s ease-in-out;
+    }
+
+    &-agreement {
+      display: none;
+      align-items: center;
+      justify-content: start;
+      margin-top: 16px;
+
+      input {
+        width: 13px;
+        height: 13px;
+        border-radius: 2px;
+        border: 1px solid $clr-dark-gray;
+        margin-right: 4px;
+        position: relative;
+        flex: 0 0 auto;
+        
+
+        &:checked {
+          &::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            background-color: $clr-accent;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            border-radius: 1px;
+          }
+        }
+      }
+
+      span {
+        @include body-sm;
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__copyright {
+    @include heading-5;
+
+    &-link {
+      color: $clr-dark-gray;
+      transition: color 0.2s ease-in-out;
+
+      &:hover {
+        color: $clr-black;
+      }
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+
+    &-item {
+      &:not(:last-child) {
+        margin-right: 30px;
+      }
+    }
+
+    &-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &-icon {
+      @include external-icon-link;
+    }
+
+    &-are-you-kidding-me {
+      display: none;
+      position: relative;
+      margin-right: 70px;
+      @include body-sm;
+
+      &::after {
+        content: '';
+        width: 47px;
+        height: 1px;
+        background-color: $clr-black;
+        position: absolute;
+        right: -62px;
+        top: 10px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer {
+    &__info,
+    &__subscribe {
+      grid-column: 1 / -1;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .footer {
+    &__container {
+      border-top: none;
+      display: flex;
+      row-gap: 0;
+      flex-direction: column;
+      padding-bottom: 27px;
+      padding-top: 0;
+      align-items: start;
+    }
+
+    &__info {
+      &-link {
+        font-size: 12px;
+      }
+    }
+
+    &__subscribe {
+      width: 100%;
+      order: 1;
+      margin-bottom: 40px;
+      
+      &-wrapper {
+        padding-bottom: 6px;
+      }
+
+      &-input {
+        font-size: 12px;
+
+        &::placeholder {
+          font-size: 12px;
+        }
+      }
+
+      &-action {
+        svg {
+          width: 15px;
+          height: 6px;
+        }
+      }
+
+      &-agreement {
+        display: flex;
+      }
+    }
+
+    &__info {
+      order: 2;
+      margin: 0 auto 32px 0;
+
+      &-items {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      &-item {
+        &:not(:last-child) {
+          margin-right: 0;
+          margin-bottom: 8px;
+        }
+      }
+    }
+
+    &__copyright {
+      @include body-sm;
+      color: $clr-dark-gray;
+    }
+
+    &__social {
+      order: 3;
+      margin-bottom: 38px;
+
+      &-item {
+        &:not(:last-child) {
+          margin-right: 16px;
+        }
+      }
+
+      &-icon {
+        height: 12px;
+      }
+
+      &-are-you-kidding-me {
+        display: block;
+      }
+    }
+
+    &__copyright {
+      order: 4;
+    }
+  }
+}
