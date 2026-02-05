@@ -1,4 +1,4 @@
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 export function useWindowSize() {
   const windowWidth = ref(window.innerWidth);
@@ -15,5 +15,7 @@ export function useWindowSize() {
     });
   });
 
-  return { windowWidth };
+  const isMobileDevice = computed(() => windowWidth.value <= 576);
+
+  return { windowWidth, isMobileDevice };
 }

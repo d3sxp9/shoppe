@@ -1,18 +1,20 @@
-import { ref, watch } from "vue";
-import { getCatalog } from "@/services/api";
-import { useCatalogPagination } from "./useCatalogPagination";
+import { ref, watch } from 'vue';
+import { getCatalog } from '@/services/api';
+import { useCatalogPagination } from '@/composables/useCatalogPagination';
+import { useCatalogFilters } from '@/composables/useCatalogFilters';
 
 export function useCatalogData() {
-  let catalogData = ref(null);
-  let paginationData = ref(null);
-  let isCatalogLoading = ref(false);
+  const catalogData = ref(null);
+  const paginationData = ref(null);
+  const isCatalogLoading = ref(false);
 
   const { currentPage } = useCatalogPagination();
+  const { appliedFilters } = useCatalogFilters();
 
-  async function loadData(page) {
+  async function loadData(page, filters) {
     isCatalogLoading.value = true;
     try {
-      const res = await getCatalog({ page })
+      const res = await getCatalog({ page, ...filters });
       catalogData.value = res.data;
       paginationData.value = res.meta.pagination;
     } catch (err) {
@@ -22,9 +24,13 @@ export function useCatalogData() {
     }
   }
 
-  watch(currentPage, (page) => {
-    loadData(page);
-  }, { immediate: true });
+  watch(
+    [currentPage, appliedFilters],
+    ([page, filters]) => {
+      loadData(page, filters);
+    },
+    { immediate: true },
+  );
 
   return { catalogData, paginationData, isCatalogLoading };
 }

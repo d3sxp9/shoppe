@@ -2,8 +2,8 @@ import { ref, onMounted } from "vue";
 import { getSlides } from "../services/api";
 
 export function useSlidesData() {
-  let slidesData = ref(null);
-  let isSlidesLoading = ref(false);
+  const slidesData = ref(null);
+  const isSlidesLoading = ref(false);
 
   onMounted(async () => {
     isSlidesLoading.value = true;

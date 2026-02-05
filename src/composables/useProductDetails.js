@@ -1,20 +1,24 @@
 import { ref, onMounted, computed } from 'vue';
-import { getCatalog, getProductInfo } from '@/services/api';
+import { getCatalog, getProductInfo, postReview } from '@/services/api';
 
 export function useProductDetails({ documentId }) {
   const productData = ref(null);
   const similarItems = ref(null);
   const isProductDataLoading = ref(false);
+  const isProductDataUpdating = ref(false);
 
   onMounted(async () => {
     isProductDataLoading.value = true;
+
     const productInfoPromise = getProductInfo({ documentId });
     const similarItemsPromise = getCatalog({ limit: 3 });
+
     try {
       const [productInfoResult, similarItemsResult] = await Promise.all([
         productInfoPromise,
         similarItemsPromise,
       ]);
+
       productData.value = productInfoResult.data;
       similarItems.value = similarItemsResult.data;
     } catch (err) {
@@ -23,6 +27,35 @@ export function useProductDetails({ documentId }) {
       isProductDataLoading.value = false;
     }
   });
+
+  async function updateProductInfo() {
+    isProductDataUpdating.value = true;
+
+    try {
+      const newProductData = await getProductInfo({ documentId });
+      productData.value = newProductData.data;
+    } catch (err) {
+      console.error(err)
+    } finally {
+      isProductDataUpdating.value = false;
+    }
+  }
+
+  async function addReview({ name, review, rating }) {
+    const data = {
+      author: name,
+      text: review,
+      rate: rating,
+      product: documentId,
+    }
+
+    try {
+      await postReview({ data });
+      await updateProductInfo();
+    } catch (err) {
+      console.error(err)
+    }
+  }
 
   const productImages = computed(() => ({
     primaryImage: productData.value.image,
@@ -48,5 +81,8 @@ export function useProductDetails({ documentId }) {
     averageRating,
     similarItems,
     isProductDataLoading,
+    isProductDataUpdating,
+    updateProductInfo,
+    addReview,
   };
 }

@@ -10,6 +10,8 @@ export const useCartStore = defineStore(
 
     const productsQuantity = computed(() => cart.value.length);
 
+    const isCartEmpty = computed(() => !productsQuantity.value)
+
     function addToCart({ documentId, productName, quantity = 1 }) {
       cart.value.push({ documentId, quantity });
       notify.success(productName + ' added to your Shopping bag.');
@@ -38,6 +40,7 @@ export const useCartStore = defineStore(
     return {
       cart,
       productsQuantity,
+      isCartEmpty,
       addToCart,
       removeFromCart,
       incrementQuantity,

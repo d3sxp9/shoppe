@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
-import HomePage from './pages/HomePage.vue';
+import { HomePage } from '@/pages';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -8,11 +8,11 @@ const router = createRouter({
     { path: '/', name: 'home', component: HomePage },
     {
       path: '/products',
-      component: () => import('./pages/CatalogPage.vue'),
+      component: () => import('@/pages/CatalogPage/CatalogPage.vue'),
     },
     {
       path: '/products/:id',
-      component: () => import('./pages/ProductPage.vue'),
+      component: () => import('./pages/ProductPage/ProductPage.vue'),
     },
   ],
   scrollBehavior() {
