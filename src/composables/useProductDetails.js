@@ -1,13 +1,13 @@
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { getCatalog, getProductInfo } from '../services/api';
 
 export function useProductDetails({ documentId }) {
-  const productInfo = ref(null);
+  const productData = ref(null);
   const similarItems = ref(null);
-  const isProductLoading = ref(false);
+  const isProductDataLoading = ref(false);
 
   onMounted(async () => {
-    isProductLoading.value = true;
+    isProductDataLoading.value = true;
     const productInfoPromise = getProductInfo({ documentId });
     const similarItemsPromise = getCatalog({ limit: 3 });
     try {
@@ -15,14 +15,32 @@ export function useProductDetails({ documentId }) {
         productInfoPromise,
         similarItemsPromise,
       ]);
-      productInfo.value = productInfoResult.data;
+      productData.value = productInfoResult.data;
       similarItems.value = similarItemsResult.data;
     } catch (err) {
       console.error(err);
     } finally {
-      isProductLoading.value = false;
+      isProductDataLoading.value = false;
     }
   });
 
-  return { productInfo, similarItems, isProductLoading };
+  const productImages = computed(() => ({
+    primaryImage: productData.value.image,
+    secondaryImages: Object.values(
+      productData.value.additionalImages.additionalImages[0],
+    ),
+  }));
+
+  const averageRating = computed(() => {
+    const reviews = productData.value?.reviews;
+
+    if (!reviews || !reviews.length) return 0;
+
+    const sum = reviews.reduce((acc, review) => acc + review.rate, 0);
+    const rawRes = sum / reviews.length;
+
+    return Math.round(rawRes * 2) / 2;
+  })
+
+  return { productData, productImages, averageRating, similarItems, isProductDataLoading };
 }

@@ -11,7 +11,17 @@ export default defineConfig([
   },
   {
     files: ['**/*.{js,mjs,cjs,vue}'],
-    languageOptions: { globals: globals.browser },
+    languageOptions: {
+      globals: globals.browser
+    },
+  },
+  {
+    files: ['vite.config.js'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      }
+    }
   },
   pluginVue.configs['flat/essential'],
   globalIgnores(['src/assets/**/*'], 'Ignore assets directory'),
